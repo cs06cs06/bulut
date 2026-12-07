@@ -103,8 +103,8 @@
   status: üretiliyor
   added: 2026-10-12
   episode: 2026-12-04-25-unwritten-rules-of-every-1960s-neighborhood
-  failures: 1
-  error: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChgBfGzcoTK5oFHvfVhKe"}
+  failures: 2
+  error: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Chnk8NPotjV5Ren6CmawB"}
 - id: 30-things-we-found-cleaning-out-mom-and-dad-s-house
   title: 15 Things We Found Cleaning Out Mom and Dad's House
   query: baby boomer memories
