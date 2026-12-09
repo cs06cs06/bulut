@@ -100,11 +100,11 @@
   angle: "Every mom could scold you, doors stayed unlocked, the nosy neighbor saw everything: how the whole street raised the kids."
   why: Garden City News köşe yazısıyla aynı tonda. 'Unwritten rules' kalıbı kanıtlanmış ve ABD ile Kanada'da ortak bir hafızaya dayanıyor.
   score: 8
-  status: üretiliyor
+  status: reddedildi
   added: 2026-10-12
   episode: 2026-12-04-25-unwritten-rules-of-every-1960s-neighborhood
-  failures: 2
-  error: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Chnk8NPotjV5Ren6CmawB"}
+  failures: 3
+  error: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChrgFz5PjbQQ95gMwnknb"}
 - id: 30-things-we-found-cleaning-out-mom-and-dad-s-house
   title: 15 Things We Found Cleaning Out Mom and Dad's House
   query: baby boomer memories
