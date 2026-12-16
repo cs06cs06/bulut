@@ -119,8 +119,8 @@
   status: üretiliyor
   added: 2026-10-12
   episode: 2026-12-10-30-things-we-found-cleaning-out-mom-and-dad-s-house
-  failures: 1
-  error: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChtikAjs8xNie6RsWbRbv"}
+  failures: 2
+  error: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci4XiHX6tUSCzfiaccUcH"}
 - id: 25-things-every-boomer-kid-remembers-from-school-in-the
   title: 15 Things Every Boomer Kid Remembers From School in the 1950s and 60s
   query: growing up in the 50s and 60s
