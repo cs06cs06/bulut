@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enfeksiyon Gündemi</title>
+<meta name="claude:search" content="Enfeksiyon hastalıkları ve klinik mikrobiyoloji alanındaki yeni yayınları PubMed ve medRxiv'den toplayan, yapay zekâ editörüyle Türkçe puanlayıp özetleyen kişisel bir literatür dergisi. Günün manşeti, öne çıkanlar, tüm akış, ön baskılar, kaydedilenler ve akışa soru sorma bölümleri var. Telefonda okunacak, dergi düzeninde bir makale takip uygulaması.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5d5a63,#a6a5b6);
+--line:light-dark(#e4e3ea,#262838);--panel:light-dark(#f4f4f8,#151726);
+--acc:light-dark(#1d2bd8,#8d98ff);--accbg:light-dark(#1d2bd8,#1a2170);--onacc:#fff;
+--hot:light-dark(#c2410c,#fb923c);--ok:light-dark(#0f766e,#5eead4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--acc)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+
+/* başlık bandı */
+.mast{background:var(--accbg);color:#fff}
+.mast .wrap{padding-top:14px;padding-bottom:18px}
+.mtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;opacity:.92}
+.mtop .sp{flex:1}
+.mast h1{font-size:clamp(34px,7vw,52px);letter-spacing:-.01em;margin-top:8px}
+.mast p{margin:4px 0 0;font-size:15px;opacity:.85;max-width:62ch}
+.btn{border:1px solid currentColor;background:transparent;border-radius:999px;padding:9px 16px;min-height:44px;font-size:15px;font-weight:500}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.mast .btn{color:#fff;border-color:rgba(255,255,255,.55)}
+.mast .btn.solid{background:#fff;color:#1d2bd8;border-color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* manşet */
+.hero{background:var(--accbg);color:#fff;padding-bottom:26px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center}
+.art{aspect-ratio:4/3;border-radius:18px;background:rgba(255,255,255,.08);overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.kick{font-size:13px;font-weight:600;opacity:.8;margin-bottom:8px}
+.hero h2{font-size:clamp(28px,4.6vw,46px);cursor:pointer}
+.hero .orig{font-size:14px;opacity:.75;margin:10px 0 0}
+.hero .note{font-size:17px;margin:14px 0 0;max-width:60ch}
+.hero .meta{font-size:14px;opacity:.85;margin-top:12px}
+.hero .acts{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .acts .btn{color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn.solid{background:#fff;color:#1d2bd8;border-color:#fff}
+.edbox{margin-top:22px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.edbox h3{font-size:20px}
+.edbox p{margin:6px 0 0;font-size:16px;max-width:75ch;white-space:pre-line}
+.edbox small{display:block;opacity:.75;margin-top:6px;font-size:13px}
+@media(max-width:760px){.hero .grid{grid-template-columns:minmax(0,1fr)}.art{aspect-ratio:16/9;order:-1}.edbox{grid-template-columns:minmax(0,1fr)}}
+
+/* sekmeler ve süzgeçler */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;padding:8px 0}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;min-height:44px;border-radius:999px;font-weight:500;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs .n{font-size:12px;opacity:.7;margin-left:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0 4px}
+.filters input[type=search]{flex:1 1 220px;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 12px;font-size:16px}
+.filters select{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 10px;font-size:16px}
+.chips{display:flex;gap:6px;padding:6px 0 12px}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px;min-height:38px;font-size:14px;color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.status{font-size:14px;color:var(--soft);padding:10px 0;min-height:24px}
+.status.err{color:var(--hot)}
+
+/* kartlar */
+main{padding-bottom:40px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 28px}
+.card{border-top:1px solid var(--line);padding:18px 0 20px;display:flex;flex-direction:column;gap:8px}
+.card.read h3{color:var(--soft)}
+.card .meta{font-size:13px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--panel);color:var(--ink)}
+.badge.t1{background:var(--acc);color:var(--onacc)}
+.badge.ev{background:transparent;border:1px solid var(--acc);color:var(--acc)}
+.badge.tr{background:var(--hot);color:#fff}
+.badge.pp{border:1px dashed var(--soft);background:transparent}
+.card h3{font-size:21px;cursor:pointer}
+.card .orig{font-size:13px;color:var(--soft);margin:0}
+.card .note{margin:0;font-size:15.5px}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--soft);align-items:center}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.lnk{border:0;background:transparent;color:var(--acc);font-weight:500;font-size:14px;padding:8px 6px;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.lnk[aria-pressed=true]{color:var(--hot)}
+.more{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px}
+.more h4{font-family:Spectral,Georgia,serif;font-size:17px;margin:12px 0 2px}
+.more h4:first-child{margin-top:0}
+.more p{margin:4px 0}
+.more .src{font-size:13px;color:var(--soft);margin-top:10px}
+.why{font-size:13px;color:var(--soft);font-style:italic}
+.empty{padding:30px 0;color:var(--soft)}
+
+/* sor */
+.ask{max-width:760px;padding:10px 0 30px}
+.ask textarea{width:100%;min-height:96px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;font-size:16px}
+.ask .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.answer{margin-top:16px;font-size:16px;white-space:pre-line}
+.answer a{cursor:pointer}
+
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:13px;padding:18px 0 40px}
+footer p{margin:4px 0}
+.skel{height:120px;border-top:1px solid var(--line);background:linear-gradient(90deg,transparent,var(--panel),transparent);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="mtop"><span id="today"></span><span class="sp"></span><span id="fresh"></span><button class="btn" id="refresh" type="button">Yenile</button></div>
+    <h1>Enfeksiyon Gündemi</h1>
+    <p>Enfeksiyon hastalıkları ve klinik mikrobiyolojide yeni yayınlar, editör gözüyle seçilmiş.</p>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="grid" id="heroGrid">
+      <div id="heroText">
+        <div class="kick">Günün manşeti</div>
+        <h2 id="heroTitle">Yayınlar yükleniyor…</h2>
+        <p class="orig" id="heroOrig"></p>
+        <p class="note" id="heroNote"></p>
+        <div class="meta" id="heroMeta"></div>
+        <div class="acts" id="heroActs"></div>
+      </div>
+      <div class="art" id="heroArt"></div>
+    </div>
+    <div class="edbox" id="edbox">
+      <div>
+        <h3>Editörün notu</h3>
+        <p id="edNote">Yapay zekâ editörü bugünün yayınlarını okuyup puanlar, başlıkları Türkçeleştirir ve kısa notlar yazar.</p>
+        <small id="edState"></small>
+      </div>
+      <button class="btn solid" id="runEd" type="button" hidden>Editörü çalıştır</button>
+    </div>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="wrap">
+    <nav class="tabs scroll" role="tablist" id="tabs"></nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="filterBox">
+    <div class="filters">
+      <input type="search" id="q" placeholder="Başlıkta, özette, dergide ara" aria-label="Ara">
+      <select id="days" aria-label="Dönem">
+        <option value="2">Son 2 gün</option>
+        <option value="4" selected>Son 4 gün</option>
+        <option value="7">Son 7 gün</option>
+        <option value="14">Son 14 gün</option>
+      </select>
+      <select id="sort" aria-label="Sıralama">
+        <option value="score">Önem sırası</option>
+        <option value="date">En yeni</option>
+      </select>
+    </div>
+    <div class="chips scroll" id="chips"></div>
+  </div>
+  <div class="status" id="status" role="status"></div>
+  <div class="list" id="list"></div>
+  <section class="ask" id="askBox" hidden>
+    <h2 style="font-size:28px">Akışa sor</h2>
+    <p style="color:var(--soft);margin:6px 0 12px">Yüklü yayınlara dayanarak yanıt verir ve kaynakları PubMed numarasıyla gösterir. Numaraya dokununca yayın açılır.</p>
+    <textarea id="question" placeholder="Örnek: Bu hafta karbapenem dirençli Enterobacterales tedavisiyle ilgili ne yayımlandı?"></textarea>
+    <div class="row"><button class="btn solid" id="askBtn" type="button">Sor</button><button class="btn" id="askStop" type="button" hidden>Durdur</button></div>
+    <div class="answer" id="answer"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Kaynak: PubMed (ABD Ulusal Tıp Kütüphanesi) ve medRxiv. Her yayının bağlantısı DOI ya da PubMed sayfasına gider.</p>
+    <p>Türkçe başlık, not ve editör yazıları yapay zekâ tarafından özetten üretilir; hata içerebilir. Kişisel literatür takip aracıdır, klinik karar destek aracı değildir.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- yapılandırma (eski config/*.yaml dosyalarından) ---------- */
+const T1_ID=["Clin Infect Dis","Lancet Infect Dis","Lancet Microbe","Lancet HIV","J Infect Dis","Clin Microbiol Infect","Clin Microbiol Rev","J Antimicrob Chemother","Antimicrob Agents Chemother","J Clin Microbiol","Emerg Infect Dis","MMWR Morb Mortal Wkly Rep","Euro Surveill","Infect Control Hosp Epidemiol","J Hosp Infect","Nat Microbiol","Lancet Glob Health"];
+const T1_GEN=["N Engl J Med","Lancet","JAMA","BMJ","Ann Intern Med","Nat Med","PLoS Med","JAMA Intern Med","Intensive Care Med","Am J Respir Crit Care Med","Lancet Respir Med","J Hepatol","Hepatology"];
+const T2=["Open Forum Infect Dis","JAC Antimicrob Resist","J Infect","Int J Infect Dis","Infection","Eur J Clin Microbiol Infect Dis","Antimicrob Resist Infect Control","Am J Infect Control","Transpl Infect Dis","Med Mycol","Mycoses","J Fungi (Basel)","AIDS","J Acquir Immune Defic Syndr","J Int AIDS Soc","Int J Tuberc Lung Dis","Vaccine","NPJ Vaccines","Microbiol Spectr","mBio","Int J Antimicrob Agents","Diagn Microbiol Infect Dis","BMC Infect Dis","Klimik Derg","Mikrobiyol Bul"];
+const T2_EXTRA=["Eur Respir J","Crit Care Med","Crit Care","JAMA Netw Open","Lancet Reg Health Eur","EClinicalMedicine","Nat Commun","Turk J Med Sci"];
+const TR_JOURNALS=["Klimik Derg","Mikrobiyol Bul","Turk J Med Sci"];
+const ID_WORDS="(infection OR infectious OR antimicrobial OR antibiotic OR sepsis OR vaccine OR HIV OR tuberculosis OR virus OR pathogen OR bacteremia OR fungal OR malaria OR hepatitis)";
+const TOPICS=[
+ ["amr","Antimikrobiyal direnç",/resistan|carbapenemase|ESBL|MRSA|VRE|\bCRE\b|CRAB|multidrug|MDR|XDR|colistin/i],
+ ["stewardship","Antimikrobiyal yönetim",/stewardship|de-escalation|antibiotic (use|prescrib|duration)|treatment duration/i],
+ ["antimikrobiyal_tedavi","Antimikrobiyal tedavi",/cefiderocol|ceftazidime|meropenem|vancomycin|daptomycin|pharmacokinetic|dosing|antibiotic therapy|antiviral therapy|treatment of/i],
+ ["hastane_enfeksiyonlari","Hastane enfeksiyonları",/nosocomial|healthcare-associated|hospital-acquired|ventilator|CLABSI|CAUTI|surgical site/i],
+ ["enfeksiyon_kontrolu","Enfeksiyon kontrolü",/infection (control|prevention)|hand hygiene|isolation precaution|outbreak|decoloni|surveillance/i],
+ ["sepsis","Sepsis ve bakteriyemi",/sepsis|septic|bacter[a]?emia|bloodstream|candid[a]?emia/i],
+ ["solunum","Solunum yolu",/pneumonia|influenza|\bRSV\b|respiratory syncytial|COVID|SARS-CoV-2|respiratory infection/i],
+ ["hiv","HIV",/\bHIV\b|antiretroviral|PrEP|pre-exposure/i],
+ ["hepatit","Viral hepatitler",/hepatitis|\bHBV\b|\bHCV\b|\bHDV\b|\bHEV\b/i],
+ ["tuberkuloz","Tüberküloz",/tubercul|mycobacteri|\bTB\b|NTM/i],
+ ["viroloji","Viroloji",/virus|viral|dengue|mpox|measles|norovirus|CMV|cytomegalovirus|herpes/i],
+ ["mikoloji","Mikoloji",/fung|aspergill|candida|mucor|cryptococc|azole|echinocandin/i],
+ ["parazitoloji","Parazitoloji",/malaria|plasmodium|leishmani|helminth|parasit|toxoplasm/i],
+ ["tropikal_zoonoz","Tropikal ve zoonotik",/Crimean-Congo|brucell|zoono|travel|tick-borne|leptospir|Q fever|rabies/i],
+ ["asilar","Aşılar",/vaccin|immuni[sz]ation/i],
+ ["immunsupresif","İmmünsüpresif hasta",/transplant|neutropen|immunocompromis|haematolog|hematolog|oncolog/i],
+ ["tanisal_mikrobiyoloji","Tanısal mikrobiyoloji",/diagnos|PCR|metagenom|MALDI|susceptibility testing|culture|rapid test|sequencing/i],
+ ["organ_enfeksiyonlari","Organ enfeksiyonları",/endocarditis|meningitis|osteomyelitis|prosthetic joint|urinary tract|skin and soft|intra-abdominal|diabetic foot/i],
+ ["halk_sagligi","Halk sağlığı",/surveillance|epidemiolog|outbreak|public health|incidence|global burden/i]];
+const TOPIC_NAME=Object.fromEntries(TOPICS.map(t=>[t[0],t[1]]));
+const MOTIF={amr:"capsule",stewardship:"capsule",antimikrobiyal_tedavi:"capsule",hastane_enfeksiyonlari:"shield",enfeksiyon_kontrolu:"shield",sepsis:"drop",solunum:"virus",hiv:"virus",hepatit:"virus",viroloji:"virus",tuberkuloz:"rod",mikoloji:"spores",parazitoloji:"globe",tropikal_zoonoz:"globe",asilar:"syringe",immunsupresif:"cell",tanisal_mikrobiyoloji:"dish",organ_enfeksiyonlari:"cell",halk_sagligi:"globe"};
+const PP_CATS=["infectious diseases","hiv aids","epidemiology","public and global health"];
+
+/* ---------- küçük yardımcılar ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const setT1=new Set([...T1_ID,...T1_GEN].map(norm)),setT2=new Set([...T2,...T2_EXTRA].map(norm)),setTR=new Set(TR_JOURNALS.map(norm)),setGEN=new Set(T1_GEN.map(norm));
+const store={get(k,d){try{const v=localStorage.getItem("eg2."+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("eg2."+k,JSON.stringify(v))}catch{}}};
+const pad=n=>String(n).padStart(2,"0");
+const ymd=(d,sep)=>d.getFullYear()+sep+pad(d.getMonth()+1)+sep+pad(d.getDate());
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const trDate=s=>{if(!s)return"";const [y,m,d]=s.split("-").map(Number);if(!y)return"";return new Date(y,(m||1)-1,d||1).toLocaleDateString("tr-TR",d?{day:"numeric",month:"short"}:{month:"short",year:"numeric"})};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"";
+
+/* ---------- durum ---------- */
+let mcp=null,sample=null;
+let items=[];                       // yüklü yayınlar
+let preprints=[];                   // medRxiv
+let ai=store.get("ai",{});          // pmid -> {imp,rel,topics,tt,note,why}
+let eds=store.get("ed",{});         // pmid -> editör yazısı metni
+let saved=store.get("saved",{});    // id -> yayın kopyası
+let read=new Set(store.get("read",[]));
+let tab=location.hash.slice(1)||"top";
+let topicFilter=null,evOnly=false,trOnly=false,open=new Set();
+const TABS=[["top","Öne çıkanlar"],["all","Tüm akış"],["pre","Ön baskılar"],["saved","Kaydedilenler"],["ask","Sor"]];
+if(!TABS.some(t=>t[0]===tab))tab="top";
+$("days").value=String(store.get("days",4));
+$("today").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+function status(msg,err){const s=$("status");s.textContent=msg||"";s.classList.toggle("err",!!err)}
+
+/* ---------- PubMed kaydını sadeleştir ---------- */
+function slim(a,src){
+  const j=a.journal||{},abbr=j.iso_abbreviation||j.title||"";
+  const pd=a.electronic_publication_date&&a.electronic_publication_date.year?a.electronic_publication_date:a.publication_date||{};
+  let m=pd.month;if(m&&isNaN(+m))m=MON[String(m).slice(0,3).toLowerCase()]||"";
+  const date=pd.year?[pd.year,m?pad(m):"",pd.day?pad(pd.day):""].filter(Boolean).join("-"):"";
+  const abs=a.abstract&&!/^\[Abstract not available\]/i.test(a.abstract)?a.abstract:"";
+  const au=a.authors||[];
+  const affs=au.flatMap(x=>x.affiliations||[]).join(" ");
+  return{id:String(a.identifiers?.pmid||a.pmid||""),src:src||"pubmed",title:a.title||"",abs:abs.slice(0,4000),journal:abbr,journalFull:j.title||abbr,
+    date,types:a.article_types||[],doi:a.doi||a.identifiers?.doi||"",lang:a.language||"",
+    authors:au.slice(0,3).map(x=>x.last_name+(x.initials?" "+x.initials:"")).join(", ")+(au.length>3?" ve ark.":""),
+    tr:/turkey|türkiye|turkiye/i.test(affs)||setTR.has(norm(abbr))};
+}
+
+/* ---------- kural tabanlı puan (yapay zekâ yokken de çalışır) ---------- */
+const BAD=/Comment|Letter|Editorial|News|Erratum|Retraction|Biography|Interview|Portrait|Corrected|Expression of Concern/i;
+function evidence(it){
+  const t=it.types.join("|");
+  if(/Practice Guideline|^Guideline|\|Guideline|Consensus/i.test(t))return["Rehber",3.5];
+  if(/Randomized Controlled Trial/i.test(t))return["RKÇ",3];
+  if(/Meta-Analysis/i.test(t))return["Meta-analiz",2.6];
+  if(/Systematic Review/i.test(t))return["Sistematik derleme",2.3];
+  if(/Clinical Trial/i.test(t))return["Klinik çalışma",2];
+  if(/Review/i.test(t))return["Derleme",1];
+  if(/Case Reports/i.test(t))return["Olgu sunumu",-2];
+  if(BAD.test(t))return["Yorum/mektup",-2.5];
+  if(/Observational|Multicenter|Cohort/i.test(t))return["Gözlemsel",.6];
+  return["Araştırma",0];
+}
+function ruleScore(it){
+  const n=norm(it.journal);let s=0;
+  if(setT1.has(n))s+=3;else if(setT2.has(n))s+=1.5;
+  s+=evidence(it)[1];
+  if(!it.abs)s-=1.5;
+  if(it.tr)s+=1;
+  if(it.src==="medrxiv")s-=1;
+  return s;
+}
+const ruleImp=s=>s>=6?5:s>=4.5?4:s>=3?3:s>=1?2:1;
+function topicsOf(it){
+  const a=ai[it.id];if(a&&a.topics&&a.topics.length)return a.topics.filter(t=>TOPIC_NAME[t]);
+  const txt=it.title+" "+it.abs.slice(0,1500);const out=[];
+  for(const [k,,re] of TOPICS)if(re.test(txt))out.push(k);
+  return out.slice(0,3);
+}
+function imp(it){const a=ai[it.id];return a&&a.imp?a.imp:ruleImp(ruleScore(it))}
+function score(it){const a=ai[it.id];return a&&a.imp?a.imp*2+(a.rel===false?-20:0)+ruleScore(it)*.35:ruleScore(it)}
+function relevant(it){const a=ai[it.id];return !(a&&a.rel===false)}
+
+/* ---------- bağlantı çağrıları ---------- */
+const ERR={
+ server_not_connected:s=>s+" bağlantısı hesabınızda açık değil. claude.ai → Ayarlar → Bağlayıcılar bölümünden "+s+" bağlayıcısını ekleyip sayfayı yenileyin.",
+ needs_reauth:s=>s+" bağlantısının oturumu sona ermiş. claude.ai → Ayarlar → Bağlayıcılar bölümünden yeniden bağlanın.",
+ selection_required:s=>"Birden fazla "+s+" bağlantısı var; açılan pencereden birini seçin ve sayfayı yenileyin.",
+ not_in_manifest:s=>s+" bu sayfa için kapalı. Sayfayı yenileyip izin verdiğinizde açılır.",
+ blocked_by_policy:s=>s+" bu görünümde kullanılamıyor.",
+ server_unavailable:s=>s+" şu an yanıt vermiyor. Biraz sonra Yenile'ye basın.",
+ approval_required:s=>s+" için onayınız gerekiyor; sayfa claude.ai'da açıkken izin isteyecek."};
+const errMsg=(e,s)=>(ERR[e&&e.code]||(()=>s+" isteği tamamlanamadı"+(e&&e.message?": "+e.message:".")))(s);
+async function call(server,tool,input){
+  try{return (await mcp.callTool(server,tool,input)).payload}
+  catch(e){
+    if(e&&e.retryable){await sleep(Math.min(e.retryAfterMs||1500,8000)+Math.random()*800);return (await mcp.callTool(server,tool,input)).payload}
+    throw e;
+  }
+}
+const jq=a=>"("+a.map(x=>'"'+x+'"[Journal]').join(" OR ")+")";
+async function search(query,days,max){
+  const p=await call("PubMed","search_articles",{query,datetype:"edat",date_from:ymd(daysAgo(days),"/"),date_to:ymd(new Date(),"/"),max_results:max,sort:"pub_date"});
+  return (p&&p.pmids)||[];
+}
+async function loadPubmed(days){
+  status("PubMed taranıyor…");
+  const qs=[
+    [jq(T1_ID),days,200],
+    [jq(T2),days,250],
+    [jq(T1_GEN)+" AND "+ID_WORDS,Math.max(days,7),80],
+    [jq(T2_EXTRA)+" AND "+ID_WORDS,days,80],
+    [ID_WORDS+" AND (Turkey[Affiliation] OR Turkiye[Affiliation])",Math.max(days,7),60]];
+  const res=await Promise.allSettled(qs.map(q=>search(...q)));
+  const firstErr=res.find(r=>r.status==="rejected");
+  const ids=[...new Set(res.flatMap(r=>r.status==="fulfilled"?r.value:[]))];
+  if(!ids.length&&firstErr)throw firstErr.reason;
+  status("Künyeler alınıyor… (0/"+ids.length+")");
+  const out=[];let done=0;
+  const chunks=[];for(let i=0;i<ids.length;i+=40)chunks.push(ids.slice(i,i+40));
+  let k=0;
+  async function worker(){
+    while(k<chunks.length){const c=chunks[k++];
+      try{const p=await call("PubMed","get_article_metadata",{pmids:c});for(const a of (p&&p.articles)||[])out.push(slim(a))}
+      catch(e){console.warn("künye",e)}
+      done+=c.length;status("Künyeler alınıyor… ("+Math.min(done,ids.length)+"/"+ids.length+")");}
+  }
+  await Promise.all([worker(),worker(),worker()]);
+  return out.filter(it=>it.id&&it.title&&!/Published Erratum|Retraction of Publication/i.test(it.types.join("|")));
+}
+async function loadPreprints(days){
+  const all=[];
+  const res=await Promise.allSettled([0,100,200].map(c=>call("bioRxiv","search_preprints",{server:"medrxiv",recent_days:Math.max(days,3),limit:100,cursor:c})));
+  for(const r of res)if(r.status==="fulfilled")for(const p of (r.value&&r.value.results)||[])all.push(p);
+  if(!all.length){const e=res.find(r=>r.status==="rejected");if(e)throw e.reason}
+  const seen=new Set();
+  return all.filter(p=>PP_CATS.includes(String(p.category||"").toLowerCase())&&!seen.has(p.doi)&&seen.add(p.doi)).map(p=>({
+    id:"pp:"+p.doi,src:"medrxiv",title:p.title||"",abs:p.abstract_preview||"",journal:"medRxiv",journalFull:"medRxiv ön baskı",date:p.date||"",
+    types:["Preprint"],doi:p.doi||"",authors:String(p.authors||"").split(";").slice(0,3).join(",")+(String(p.authors||"").split(";").length>3?" ve ark.":""),tr:false,cat:p.category}));
+}
+
+/* ---------- yükleme ---------- */
+async function load(force){
+  const days=+$("days").value;store.set("days",days);
+  const cached=store.get("data",null);
+  if(!force&&cached&&cached.days===days&&Date.now()-cached.at<3*3600e3){
+    items=cached.items;preprints=cached.pre||[];render();setFresh(cached.at);maybeAutoEditor();return;
+  }
+  if(cached&&cached.items&&!items.length){items=cached.items;preprints=cached.pre||[];render();setFresh(cached.at,true)}
+  if(!mcp){status("PubMed'e bağlanılamadı: bu sayfa bağlayıcıları yalnızca claude.ai içinde açıldığında kullanabilir.",true);return}
+  $("refresh").disabled=true;
+  if(!items.length)$("list").innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  try{
+    const [pm,pp]=await Promise.allSettled([loadPubmed(days),loadPreprints(days)]);
+    if(pm.status==="rejected")throw pm.reason;
+    items=pm.value;
+    if(pp.status==="fulfilled")preprints=pp.value;else console.warn("ön baskı",pp.reason);
+    const at=Date.now();store.set("data",{at,days,items,pre:preprints});
+    status(pp.status==="rejected"?"Ön baskılar alınamadı: "+errMsg(pp.reason,"bioRxiv"):"");
+    render();setFresh(at);maybeAutoEditor();
+  }catch(e){
+    console.error(e);status(errMsg(e,"PubMed"),true);
+    if(!items.length)$("list").innerHTML="";
+  }finally{$("refresh").disabled=false}
+}
+function setFresh(at,stale){$("fresh").textContent=(stale?"Önceki veri · ":"Güncellendi ")+new Date(at).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}
+
+/* ---------- çizim ---------- */
+const dots=n=>'<span class="dots" title="Önem '+n+'/5" aria-label="Önem '+n+' / 5">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=n?"on":"")+'"></i>').join("")+"</span>";
+function link(it){const d=safeUrl(it.doi?"https://doi.org/"+it.doi:"");if(d)return d;return it.src==="pubmed"?"https://pubmed.ncbi.nlm.nih.gov/"+encodeURIComponent(it.id)+"/":""}
+function metaHtml(it){
+  const n=norm(it.journal),ev=evidence(it)[0];
+  return '<span class="badge'+(setT1.has(n)?" t1":"")+'">'+esc(it.journal)+"</span>"+
+    (it.src==="medrxiv"?'<span class="badge pp">Ön baskı</span>':"")+
+    (/RKÇ|Meta|Rehber|Sistematik/.test(ev)?'<span class="badge ev">'+ev+"</span>":"<span>"+ev+"</span>")+
+    (it.tr?'<span class="badge tr">Türkiye</span>':"")+"<span>· "+esc(trDate(it.date))+"</span>";
+}
+function cardHtml(it){
+  const a=ai[it.id]||{},title=a.tt||it.title,isOpen=open.has(it.id);
+  const note=a.note||(it.abs?it.abs.split(/(?<=\.)\s/).slice(0,2).join(" ").slice(0,300):"Özet yok.");
+  const tps=topicsOf(it).map(t=>esc(TOPIC_NAME[t])).join(" · ");
+  const url=link(it);
+  return '<article class="card'+(read.has(it.id)?" read":"")+'" data-id="'+esc(it.id)+'">'+
+   '<div class="meta">'+metaHtml(it)+"</div>"+
+   '<h3 data-act="open">'+esc(title)+"</h3>"+
+   (a.tt&&a.tt!==it.title?'<p class="orig">'+esc(it.title)+"</p>":"")+
+   '<p class="note">'+esc(note)+"</p>"+
+   (a.why?'<div class="why">'+esc(a.why)+"</div>":"")+
+   '<div class="tags">'+dots(imp(it))+(tps?"<span>"+tps+"</span>":"")+(a.imp?'<span title="Puanı yapay zekâ editörü verdi">· editör</span>':"")+"</div>"+
+   '<div class="acts">'+
+     '<button class="lnk" data-act="open" aria-expanded="'+isOpen+'">'+(isOpen?"Kapat":"Özet")+"</button>"+
+     (sample?'<button class="lnk" data-act="ed">'+(eds[it.id]?"Editör yazısı":"Editör yazısı yaz")+"</button>":"")+
+     '<button class="lnk" data-act="save" aria-pressed="'+!!saved[it.id]+'">'+(saved[it.id]?"Kaydedildi":"Kaydet")+"</button>"+
+     (url?'<a class="lnk" href="'+esc(url)+'" target="_blank" rel="noopener">Makaleye git ↗</a>':"")+
+   "</div>"+
+   '<div class="more" '+(isOpen?"":"hidden")+' data-more></div>'+
+  "</article>";
+}
+function fillMore(card,it){
+  const box=card.querySelector("[data-more]");box.textContent="";
+  const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;box.append(e);return e};
+  if(eds[it.id])renderEditorial(box,eds[it.id]);
+  add("h4",eds[it.id]?"Özet (İngilizce)":"Özet");
+  if(it.abs)for(const para of it.abs.split(/\n+/))add("p",para);else add("p","Bu kayıtta özet yok.");
+  add("div",[it.authors,it.journalFull,it.date].filter(Boolean).join(" · ")+(it.doi?" · DOI: "+it.doi:"")+(it.src==="pubmed"?" · PubMed: "+it.id:""),"src");
+}
+function renderEditorial(box,text){
+  for(const line of String(text).split(/\n/)){
+    const t=line.trim();if(!t)continue;
+    const h=t.match(/^#{1,4}\s*(.+)$/);
+    const e=document.createElement(h?"h4":"p");e.textContent=(h?h[1]:t).replace(/\*\*/g,"");box.append(e);
+  }
+}
+function pool(){
+  if(tab==="pre")return preprints;
+  if(tab==="saved")return Object.values(saved);
+  return items;
+}
+function filtered(){
+  const q=$("q").value.trim().toLowerCase();
+  let list=pool().filter(it=>{
+    if(topicFilter&&!topicsOf(it).includes(topicFilter))return false;
+    if(evOnly&&!/RKÇ|Meta|Rehber|Sistematik/.test(evidence(it)[0]))return false;
+    if(trOnly&&!it.tr)return false;
+    if(q){const a=ai[it.id]||{};if(!(it.title+" "+(a.tt||"")+" "+(a.note||"")+" "+it.abs+" "+it.journal).toLowerCase().includes(q))return false}
+    return true;
+  });
+  if(tab==="top")list=list.filter(it=>relevant(it)&&!BAD.test(it.types.join("|")));
+  const by=$("sort").value;
+  list.sort(by==="date"?(a,b)=>String(b.date).localeCompare(String(a.date)):(a,b)=>score(b)-score(a));
+  if(tab==="top")list=list.slice(0,24);
+  return list;
+}
+let shown=[];
+function render(){
+  for(const b of $("tabs").children)b.setAttribute("aria-selected",b.dataset.tab===tab);
+  updateCounts();
+  $("askBox").hidden=tab!=="ask";$("filterBox").hidden=tab==="ask";$("list").hidden=tab==="ask";
+  renderHero();renderChips();
+  if(tab==="ask"){status("");return}
+  shown=filtered();
+  const L=$("list");
+  if(!shown.length){L.innerHTML='<div class="empty">'+(tab==="saved"?"Henüz kaydettiğiniz yayın yok.":pool().length?"Bu süzgeçlere uyan yayın yok.":"Yayın yok.")+"</div>";return}
+  L.innerHTML=shown.map(cardHtml).join("");
+  for(const id of open){const c=L.querySelector('[data-id="'+CSS.escape(id)+'"]');const it=find(id);if(c&&it)fillMore(c,it)}
+}
+function updateCounts(){
+  const c={top:Math.min(24,items.filter(it=>relevant(it)&&!BAD.test(it.types.join("|"))).length),all:items.length,pre:preprints.length,saved:Object.keys(saved).length};
+  for(const b of $("tabs").children){const n=b.querySelector(".n");if(n)n.textContent=c[b.dataset.tab]??""}
+}
+function renderChips(){
+  const keys=new Set();for(const it of pool())for(const t of topicsOf(it))keys.add(t);
+  const order=TOPICS.map(t=>t[0]).filter(k=>keys.has(k));
+  $("chips").innerHTML=
+    '<button class="chip" data-chip="ev" aria-pressed="'+evOnly+'">Güçlü kanıt</button>'+
+    '<button class="chip" data-chip="tr" aria-pressed="'+trOnly+'">Türkiye</button>'+
+    order.map(k=>'<button class="chip" data-chip="t:'+k+'" aria-pressed="'+(topicFilter===k)+'">'+esc(TOPIC_NAME[k])+"</button>").join("");
+}
+let heroId=null;
+function renderHero(){
+  const cand=items.filter(it=>relevant(it)&&!BAD.test(it.types.join("|"))).sort((a,b)=>score(b)-score(a));
+  const pick=store.get("lead",null);
+  const it=(pick&&cand.find(x=>x.id===pick.id))||cand[0];
+  if(!it){if(items.length){$("heroTitle").textContent="Bugün öne çıkan yayın yok."}return}
+  heroId=it.id;const a=ai[it.id]||{};
+  $("heroTitle").textContent=a.tt||it.title;
+  $("heroOrig").textContent=a.tt&&a.tt!==it.title?it.title:"";
+  $("heroNote").textContent=a.note||(it.abs?it.abs.split(/(?<=\.)\s/).slice(0,3).join(" ").slice(0,420):"");
+  $("heroMeta").textContent=[it.journal,evidence(it)[0],trDate(it.date),"Önem "+imp(it)+"/5"].filter(Boolean).join(" · ");
+  const url=link(it);
+  $("heroActs").innerHTML='<button class="btn" type="button" data-hero="open">Ayrıntı</button>'+(url?'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(url)+'" target="_blank" rel="noopener">Makaleye git ↗</a>':"");
+  $("heroArt").innerHTML=art(topicsOf(it)[0]);
+}
+/* konu çizimi: tek renk çizgi motifler */
+function art(topic){
+  const m=MOTIF[topic]||"rod",W="rgba(255,255,255,";
+  const shapes={
+   virus:(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke-width="3"/>'+[...Array(10)].map((_,i)=>{const a=i*Math.PI/5,x1=x+Math.cos(a)*r,y1=y+Math.sin(a)*r,x2=x+Math.cos(a)*(r+12),y2=y+Math.sin(a)*(r+12);return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-width="3"/><circle cx="'+x2+'" cy="'+y2+'" r="4"/>'}).join(""),
+   capsule:(x,y,r)=>'<g transform="rotate(-35 '+x+' '+y+')"><rect x="'+(x-r*1.4)+'" y="'+(y-r*.55)+'" width="'+r*2.8+'" height="'+r*1.1+'" rx="'+r*.55+'" fill="none" stroke-width="3"/><line x1="'+x+'" y1="'+(y-r*.55)+'" x2="'+x+'" y2="'+(y+r*.55)+'" stroke-width="3"/></g>',
+   rod:(x,y,r)=>'<g transform="rotate(25 '+x+' '+y+')"><rect x="'+(x-r*1.3)+'" y="'+(y-r*.4)+'" width="'+r*2.6+'" height="'+r*.8+'" rx="'+r*.4+'" fill="none" stroke-width="3"/><path d="M'+(x+r*1.3)+' '+y+' q12 -10 24 0 t24 0" fill="none" stroke-width="2"/></g>',
+   shield:(x,y,r)=>'<path d="M'+x+' '+(y-r)+' L'+(x+r*.85)+' '+(y-r*.6)+' L'+(x+r*.75)+' '+(y+r*.3)+' Q'+x+' '+(y+r*1.1)+' '+(x-r*.75)+' '+(y+r*.3)+' L'+(x-r*.85)+' '+(y-r*.6)+'Z" fill="none" stroke-width="3"/><path d="M'+(x-r*.3)+' '+y+' l'+r*.22+' '+r*.25+' l'+r*.4+' -'+r*.5+'" fill="none" stroke-width="3"/>',
+   drop:(x,y,r)=>'<path d="M'+x+' '+(y-r*1.1)+' C'+(x+r)+' '+(y-r*.1)+' '+(x+r*.8)+' '+(y+r*.9)+' '+x+' '+(y+r*.9)+' C'+(x-r*.8)+' '+(y+r*.9)+' '+(x-r)+' '+(y-r*.1)+' '+x+' '+(y-r*1.1)+'Z" fill="none" stroke-width="3"/>',
+   spores:(x,y,r)=>[0,1,2,3,4].map(i=>'<circle cx="'+(x+Math.cos(i*1.3)*r*.7)+'" cy="'+(y+Math.sin(i*1.3)*r*.7)+'" r="'+r*.32+'" fill="none" stroke-width="3"/>').join(""),
+   globe:(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke-width="3"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r*.45+'" ry="'+r+'" fill="none" stroke-width="2"/><line x1="'+(x-r)+'" y1="'+y+'" x2="'+(x+r)+'" y2="'+y+'" stroke-width="2"/>',
+   syringe:(x,y,r)=>'<g transform="rotate(-40 '+x+' '+y+')"><rect x="'+(x-r)+'" y="'+(y-r*.25)+'" width="'+r*1.6+'" height="'+r*.5+'" fill="none" stroke-width="3"/><line x1="'+(x+r*.6)+'" y1="'+y+'" x2="'+(x+r*1.3)+'" y2="'+y+'" stroke-width="3"/><line x1="'+(x-r*1.3)+'" y1="'+y+'" x2="'+(x-r)+'" y2="'+y+'" stroke-width="3"/></g>',
+   cell:(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke-width="3"/><circle cx="'+(x+r*.2)+'" cy="'+(y-r*.1)+'" r="'+r*.38+'" fill="none" stroke-width="3"/>',
+   dish:(x,y,r)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r*1.2+'" ry="'+r*.5+'" fill="none" stroke-width="3"/>'+[0,1,2,3].map(i=>'<circle cx="'+(x-r*.6+i*r*.4)+'" cy="'+(y+(i%2?6:-4))+'" r="5"/>').join("")};
+  const f=shapes[m];let s='<svg viewBox="0 0 400 300" role="img" aria-label="'+esc(TOPIC_NAME[topic]||"Enfeksiyon")+' çizimi"><g stroke="'+W+'.92)" fill="'+W+'.92)">'+f(200,150,62)+"</g>";
+  s+='<g stroke="'+W+'.28)" fill="'+W+'.28)">'+f(70,70,26)+f(330,235,30)+f(340,60,18)+f(80,240,20)+"</g></svg>";
+  return s;
+}
+const find=id=>items.find(x=>x.id===id)||preprints.find(x=>x.id===id)||saved[id];
+
+/* ---------- etkileşim ---------- */
+$("tabs").innerHTML=TABS.map(([k,n])=>'<button role="tab" data-tab="'+k+'" aria-selected="'+(k===tab)+'">'+n+(k!=="ask"?'<span class="n"></span>':"")+"</button>").join("");
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;history.replaceState(null,"","#"+tab);render()});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;render()}});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-chip]");if(!b)return;const c=b.dataset.chip;
+  if(c==="ev")evOnly=!evOnly;else if(c==="tr")trOnly=!trOnly;else{const k=c.slice(2);topicFilter=topicFilter===k?null:k}render()});
+let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(render,200)});
+$("sort").addEventListener("change",render);
+$("days").addEventListener("change",()=>load(true));
+$("refresh").addEventListener("click",()=>load(true));
+$("hero").addEventListener("click",e=>{
+  if(e.target.closest('[data-hero="open"]')||e.target.id==="heroTitle"){
+    if(!heroId)return;tab=items.some(x=>x.id===heroId)?(tab==="top"||tab==="all"?tab:"top"):tab;open.add(heroId);render();
+    const c=$("list").querySelector('[data-id="'+CSS.escape(heroId)+'"]');if(c){markRead(heroId,c);c.scrollIntoView({behavior:"smooth",block:"start"})}
+  }});
+function markRead(id,card){if(!read.has(id)){read.add(id);store.set("read",[...read].slice(-3000))}card&&card.classList.add("read")}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const card=b.closest(".card"),id=card.dataset.id,it=find(id);if(!it)return;
+  const act=b.dataset.act,more=card.querySelector("[data-more]");
+  if(act==="open"){
+    if(open.has(id)){open.delete(id);more.hidden=true}else{open.add(id);fillMore(card,it);more.hidden=false;markRead(id,card)}
+    const ob=card.querySelector('button[data-act="open"]');ob.textContent=open.has(id)?"Kapat":"Özet";ob.setAttribute("aria-expanded",open.has(id));
+  }else if(act==="save"){
+    if(saved[id])delete saved[id];else saved[id]=it;store.set("saved",saved);
+    b.setAttribute("aria-pressed",!!saved[id]);b.textContent=saved[id]?"Kaydedildi":"Kaydet";updateCounts();
+    if(tab==="saved")render();
+  }else if(act==="ed")writeEditorial(card,it,b);
+});
+
+/* ---------- yapay zekâ editörü ---------- */
+const TRIAGE=`Sen enfeksiyon hastalıkları ve klinik mikrobiyoloji alanında deneyimli bir klinisyen-editörün ön değerlendirme asistanısın. Okuyucu Türkiye'de çalışan bir enfeksiyon hastalıkları ve klinik mikrobiyoloji uzmanıdır.
+Aşağıdaki her yayın için künyeye ve özete bakarak triyaj yap.
+Alaka: insan sağlığına yönelik klinik, epidemiyolojik, tanısal veya halk sağlığı yayınları alakalıdır. Yalnızca hayvan/bitki/çevre mikrobiyolojisi, klinik bağlantısı olmayan temel bilim, enfeksiyonun yalnızca ikincil olduğu başka uzmanlık yayınları ve içeriksiz kayıtlar alakasızdır.
+Önem (1–5): 5 pratiği değiştirebilir (büyük iyi tasarlanmış RKÇ, önemli rehber, yeni ciddi halk sağlığı tehdidi); 4 önemli gelişme (sağlam meta-analiz, büyük kohort, faz 2–3, güçlü tanısal çalışma, önemli sürveyans); 3 bilgi için değerli; 2 sınırlı değer (küçük, tek merkezli, tanımlayıcı); 1 çok düşük (olgu, mektup, yorum). Dergi saygınlığı tek başına önem belirlemez. Türkiye'den ya da Türkiye'yi ilgilendiren yayınları bir puan yukarı düşün. Ön baskıları bir puan aşağı değerlendir. Özet yoksa temkinli puan ver. Yalnızca verilen metne dayan, uydurma.
+Konu kodları (1–3 tane seç): ${TOPICS.map(t=>t[0]).join(", ")}.
+Yanıtı YALNIZCA bir JSON dizisi olarak ver; her öğe: {"id": verilen kimlik, "rel": true/false, "imp": 1-5, "topics": [kodlar], "tt": "başlığın akıcı, tıbbi açıdan doğru Türkçe çevirisi", "note": "önem 3 ve üzeriyse 2 cümlelik Türkçe not: ne yapıldı, ne bulundu (sayıyla), neden önemli; değilse boş", "why": "puanın tek cümlelik Türkçe gerekçesi"}.
+Yayınlar:
+`;
+function brief(it,n){return JSON.stringify({id:it.id,dergi:it.journal,tur:it.types.slice(0,3).join(", "),tarih:it.date,turkiye:it.tr||undefined,baslik:it.title,ozet:(it.abs||"").slice(0,n)})}
+let edRunning=false,edCtl=null;
+function setEd(msg){$("edState").textContent=msg||""}
+function maybeAutoEditor(){
+  if(!sample){return}
+  $("runEd").hidden=false;
+  const pending=items.filter(it=>!ai[it.id]).length;
+  if(store.get("aiOk",false)&&pending)runEditor();
+  else if(!pending&&store.get("leadText",null))showLead();
+  else setEd(pending?pending+" yayın editör değerlendirmesi bekliyor.":"");
+}
+async function runEditor(){
+  if(!sample||edRunning)return;
+  const todo=items.filter(it=>!ai[it.id]).sort((a,b)=>ruleScore(b)-ruleScore(a)).slice(0,60);
+  edRunning=true;$("runEd").disabled=true;$("runEd").textContent="Editör okuyor…";
+  try{
+    for(let i=0;i<todo.length;i+=20){
+      const part=todo.slice(i,i+20);
+      setEd("Editör okuyor: "+Math.min(i+20,todo.length)+" / "+todo.length+" yayın");
+      const out=await sample.json(TRIAGE+part.map(it=>brief(it,1100)).join("\n"),{modelTier:"quick",cache:{gcTime:864e5}});
+      store.set("aiOk",true);
+      for(const r of Array.isArray(out)?out:[]){
+        const id=String(r&&r.id||"");if(!part.some(x=>x.id===id))continue;
+        const im=Math.max(1,Math.min(5,Math.round(+r.imp||0)));
+        ai[id]={rel:r.rel!==false,imp:im||undefined,topics:Array.isArray(r.topics)?r.topics.map(String).filter(t=>TOPIC_NAME[t]).slice(0,3):[],tt:String(r.tt||"").slice(0,400),note:String(r.note||"").slice(0,700),why:String(r.why||"").slice(0,300)};
+      }
+      pruneAi();store.set("ai",ai);render();
+    }
+    await writeLead();
+    const left=items.filter(it=>!ai[it.id]).length;
+    setEd(left?"Kalan "+left+" yayın kural tabanlı puanla sıralı. Editörü yeniden çalıştırınca onları da okur.":"Bugünün yayınları editörden geçti.");
+  }catch(e){
+    if(e&&(e.code==="not_granted"||e.code==="sampling_disabled"||e.code==="not_declared")){store.set("aiOk",false);setEd("Yapay zekâ editörüne izin verilmedi; liste kural tabanlı puanla sıralı. İstediğinizde Editörü çalıştır'a basın.")}
+    else if(e&&e.code==="rate_limited")setEd("Claude kullanım sınırına ulaşıldı; liste kural tabanlı puanla sıralı. Daha sonra yeniden deneyin.");
+    else if(e&&e.code==="invalid_json")setEd("Editörün yanıtı okunamadı; Editörü çalıştır'a yeniden basabilirsiniz.");
+    else setEd("Editör şu an çalışamadı"+(e&&e.code?" ("+e.code+")":"")+"; liste kural tabanlı puanla sıralı.");
+  }finally{edRunning=false;$("runEd").disabled=false;$("runEd").textContent="Editörü yeniden çalıştır"}
+}
+function pruneAi(){const keep=new Set([...items.map(x=>x.id),...preprints.map(x=>x.id),...Object.keys(saved)]);const ks=Object.keys(ai);if(ks.length>1500)for(const k of ks)if(!keep.has(k))delete ai[k]}
+async function writeLead(){
+  const top=items.filter(it=>relevant(it)&&ai[it.id]&&ai[it.id].imp>=3).sort((a,b)=>score(b)-score(a)).slice(0,8);
+  if(!top.length)return;
+  const p=`Sen bir enfeksiyon hastalıkları dergisinin Türk klinisyen-editörüsün. Aşağıda bugünün en önemli yayınları var (kimlik, Türkçe başlık, not, dergi, tür). Görevlerin:
+1) "lead": manşete en uygun yayının kimliği (pratiği en çok etkileyebilecek, güçlü kanıtlı olan).
+2) "note": okuyucuya hitap eden, 70–110 kelimelik akıcı bir Türkçe "Editörün notu": günün ana temasını ve en dikkat çeken 2–3 bulguyu anlat; abartma, verilenin dışına çıkma, kimlik numarası yazma.
+Yalnızca JSON ver: {"lead":"kimlik","note":"metin"}
+`+top.map(it=>JSON.stringify({id:it.id,baslik:ai[it.id].tt||it.title,not:ai[it.id].note,dergi:it.journal,tur:evidence(it)[0]})).join("\n");
+  try{
+    const r=await sample.json(p,{modelTier:"default",cache:{gcTime:864e5}});
+    if(r&&r.note){store.set("leadText",{note:String(r.note).slice(0,1200),at:Date.now()});if(r.lead&&top.some(x=>x.id===String(r.lead)))store.set("lead",{id:String(r.lead)});showLead();renderHero()}
+  }catch(e){console.warn("editörün notu",e)}
+}
+function showLead(){const l=store.get("leadText",null);if(l&&Date.now()-l.at<2*864e5)$("edNote").textContent=l.note}
+$("runEd").addEventListener("click",()=>runEditor());
+
+const EDITOR=it=>`Sen enfeksiyon hastalıkları ve klinik mikrobiyoloji alanında deneyimli, Türkiye'de çalışan bir klinisyen-editörsün. Aşağıdaki yayın için meslektaşlarına kısa, dürüst ve uygulamaya dönük bir Türkçe editör yazısı yaz. Yalnızca verilen künye ve özete dayan; özette olmayan sayı veya bulgu uydurma; emin olmadığın genel bilgiyi yorum olarak işaretle. Abartmadan, sade Türkçe tıbbi terminolojiyle yaz. Toplam 250–400 kelime.
+Şu başlıkları "## " ile başlayan satırlar olarak kullan, her birinin altına 1–3 cümle yaz:
+## Neden okumalı
+## Ne yapıldı
+## Ne bulundu
+## Pratikte ne anlama geliyor
+## Kanıtın gücü ve sınırlılıklar
+## Türkiye bağlamı
+Son satıra "Dayanak: özet" ya da özet yoksa "Dayanak: yalnızca künye" yaz.
+
+Künye:
+Başlık: ${it.title}
+Dergi: ${it.journalFull} (${it.journal})
+Tür: ${it.types.join(", ")}
+Tarih: ${it.date}
+Yazarlar: ${it.authors}
+Özet: ${it.abs||"(özet yok)"}`;
+async function writeEditorial(card,it,btn){
+  const more=card.querySelector("[data-more]");
+  if(eds[it.id]){open.add(it.id);fillMore(card,it);more.hidden=false;markRead(it.id,card);return}
+  btn.disabled=true;btn.textContent="Yazılıyor…";more.hidden=false;more.textContent="Editör düşünüyor…";open.add(it.id);markRead(it.id,card);
+  try{
+    const r=await sample(EDITOR(it),{modelTier:"default",onText:({text})=>{more.textContent="";renderEditorial(more,text)}});
+    eds[it.id]=r.text;const ks=Object.keys(eds);if(ks.length>300)delete eds[ks[0]];store.set("ed",eds);
+    fillMore(card,it);btn.textContent="Editör yazısı";
+  }catch(e){
+    more.textContent=e&&e.code==="not_granted"?"Yapay zekâya izin verilmedi.":e&&e.code==="rate_limited"?"Claude kullanım sınırına ulaşıldı; daha sonra deneyin.":"Editör yazısı şu an yazılamadı. Yeniden deneyebilirsiniz.";
+    btn.textContent="Editör yazısı yaz";
+  }finally{btn.disabled=false}
+}
+
+/* ---------- akışa sor ---------- */
+let askCtl=null;
+$("askBtn").addEventListener("click",async()=>{
+  const q=$("question").value.trim(),out=$("answer");if(!q)return;
+  if(!sample){out.textContent="Bu görünümde yapay zekâ kullanılamıyor.";return}
+  const base=[...items,...preprints].filter(relevant).sort((a,b)=>score(b)-score(a)).slice(0,90);
+  if(!base.length){out.textContent="Önce yayınların yüklenmesini bekleyin.";return}
+  askCtl=new AbortController();$("askStop").hidden=false;$("askBtn").disabled=true;out.textContent="Düşünüyor…";
+  const prompt=`Sen enfeksiyon hastalıkları alanında bir klinisyen-editörsün. Soruyu YALNIZCA aşağıdaki yayınlara dayanarak Türkçe yanıtla. Her iddiadan sonra dayandığın yayının kimliğini köşeli parantezle yaz, ör. [43209517]. Listede cevap yoksa bunu açıkça söyle. Kısa ve net ol (en fazla 250 kelime).
+Soru: ${q}
+Yayınlar:
+`+base.map(it=>brief(it,600)).join("\n");
+  try{
+    const r=await sample(prompt,{modelTier:"default",cache:false,signal:askCtl.signal,onText:({text})=>showAnswer(text)});
+    showAnswer(r.text);
+  }catch(e){if(e&&e.code!=="cancelled")out.textContent=(e&&e.text?e.text+"\n\n":"")+(e&&e.code==="rate_limited"?"Claude kullanım sınırına ulaşıldı.":"Yanıt tamamlanamadı; yeniden deneyebilirsiniz.")}
+  finally{$("askStop").hidden=true;$("askBtn").disabled=false}
+});
+$("askStop").addEventListener("click",()=>askCtl&&askCtl.abort());
+function showAnswer(text){
+  const out=$("answer");out.textContent="";
+  for(const part of String(text).split(/(\[[^\]]{4,120}\])/)){
+    const m=part.match(/^\[([^\]]+)\]$/);
+    if(m){const ids=m[1].split(/[,;]\s*/);out.append("[");ids.forEach((id,i)=>{const it=find(id.trim());
+      if(it){const a=document.createElement("a");a.textContent=id.trim();a.href="#";a.addEventListener("click",ev=>{ev.preventDefault();jump(it.id)});out.append(a)}else out.append(id);
+      if(i<ids.length-1)out.append(", ")});out.append("]")}
+    else out.append(part);
+  }
+}
+function jump(id){tab=items.some(x=>x.id===id)?"all":preprints.some(x=>x.id===id)?"pre":"saved";topicFilter=null;evOnly=trOnly=false;$("q").value="";open.add(id);history.replaceState(null,"","#"+tab);render();
+  const c=$("list").querySelector('[data-id="'+CSS.escape(id)+'"]');if(c){markRead(id,c);c.scrollIntoView({behavior:"smooth",block:"start"})}}
+
+/* ---------- dışa aktarma ---------- */
+addEventListener("claude:export",e=>e.detail.setRows("#list",filtered().map(it=>({"Başlık":(ai[it.id]||{}).tt||it.title,"Özgün başlık":it.title,"Dergi":it.journal,"Tarih":it.date,"Tür":evidence(it)[0],"Önem":imp(it),"Not":(ai[it.id]||{}).note||"","Bağlantı":link(it)}))));
+
+/* ---------- açılış ---------- */
+render();
+(async()=>{
+  const c=self.claude;
+  if(!c||!c.use){status("Bu sayfa claude.ai içinde açıldığında PubMed bağlantınızla ve yapay zekâ editörüyle çalışır.",true);const d=store.get("data",null);if(d){items=d.items;preprints=d.pre||[];render();setFresh(d.at,true)}return}
+  [mcp,sample]=await Promise.all([c.use("mcp").catch(()=>null),c.use("sample").catch(()=>null)]);
+  if(!sample)setEd("Yapay zekâ editörü bu görünümde kullanılamıyor; liste kural tabanlı puanla sıralı.");
+  showLead();
+  await load(false);
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q,#question').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
