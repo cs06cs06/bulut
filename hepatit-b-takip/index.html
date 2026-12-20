@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kronik hepatit B takip asistanı</title>
+<meta name="claude:search" content="Kronik hepatit B hastalarının poliklinik takibi için karar destek aracı. Hekim laboratuvar ve klinik verileri girer; sayfa fazı, FIB-4, APRI ve PAGE-B skorlarını hesaplar, EASL 2025 / WHO 2024 kılavuzları ile SUT geri ödeme kriterlerine göre tedavi ve izlem önerir, kontrol listesi sunar ve hastane sistemine yapıştırılacak hasta notunu üretir. Beyaz zemin, yeşil ve pembe bloklarla ilaç kutusu görünümünde bir form ve canlı sonuç paneli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#111111,#eaf3ee);--mute:light-dark(#555,#a9bdb2);
+--em:#00a86b;--emd:light-dark(#00774c,#3fd39a);--pk:light-dark(#ffd6e0,#4a2230);--pki:light-dark(#3a0f1c,#ffe3ea);
+--line:light-dark(#d8d8d8,#24463a);--card:light-dark(#ffffff,#082119);--soft:light-dark(#f4f7f5,#0b2a1f);
+--warn:light-dark(#9a4b00,#ffb66b);--bad:light-dark(#b3002d,#ff7a98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--emd)}
+header{background:var(--em);color:#04140d;padding:22px 20px 18px}
+header .in{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:6px 0 0;max-width:70ch}
+.hb{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.pri{background:#04140d;color:#fff;border-color:#04140d}
+main .pri{background:var(--em);color:#04140d;border-color:var(--em)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--emd);outline-offset:2px}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg)}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:20px;background:var(--soft);font-size:15px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.wrap{max-width:1320px;margin:auto;padding:16px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding-right:4px}}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0 0 18px;background:var(--card)}
+legend{font-weight:800;font-size:19px;padding:0 6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:3px}
+label.ck{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px;padding:6px 0}
+label.ck input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--em)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:240px;line-height:1.5}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.calc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:14px}
+.chip b{font-size:16px}
+.ckl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 18px}
+.sub{font-weight:600;margin:12px 0 2px;font-size:15px}
+.box{border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.phase{background:var(--pk);color:var(--pki)}
+.phase h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;margin:4px 0 6px}
+.k{font-size:13px;font-weight:600;opacity:.8;margin:0}
+.dec{border:2px solid var(--line);background:var(--card)}
+.dec h3,.box h3{margin:0 0 8px;font-size:19px}
+.v-treat{border-color:var(--em)}.v-treat .tag{background:var(--em);color:#04140d}
+.v-consider{border-color:var(--warn)}.v-consider .tag{background:var(--warn);color:var(--bg)}
+.v-monitor .tag{background:var(--soft);color:var(--ink)}
+.v-unknown .tag{background:var(--bad);color:var(--bg)}
+.tag{display:inline-block;border-radius:6px;padding:3px 10px;font-weight:800;font-size:15px;margin-bottom:8px}
+ul.r{margin:6px 0 0;padding-left:20px}ul.r li{margin:3px 0}
+.ok::marker{content:"✔  ";color:var(--emd)}.no::marker{content:"✘  ";color:var(--bad)}.na::marker{content:"?  ";color:var(--warn)}
+.miss{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.miss button{min-height:36px;padding:4px 10px;font-size:14px;border-width:1px;border-radius:20px;background:var(--pk);color:var(--pki);border-color:transparent}
+.miss button.off{background:transparent;color:var(--mute);border-color:var(--line);text-decoration:line-through}
+.noteh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:4px 12px;border-width:1px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#copyMsg{font-size:14px;color:var(--emd);min-height:1em}
+section.full{max-width:1320px;margin:0 auto;padding:0 20px 40px}
+section.full h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:24px 0 12px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.step{border-radius:12px;padding:14px 16px;background:var(--soft)}
+.step.em{background:var(--em);color:#04140d}.step.pk{background:var(--pk);color:var(--pki)}
+.step h4{margin:0 0 6px;font-size:17px}.step p,.step ul{margin:4px 0;font-size:15px}.step ul{padding-left:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.disc{background:var(--pk);color:var(--pki);border-radius:12px;padding:14px 16px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:16px 20px;font-size:14px;color:var(--mute);text-align:center}
+.sample{font-size:13px;margin:0 0 10px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media print{header,nav,.side .noteh .seg,button{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="in">
+<div><h1>Kronik hepatit B takip asistanı</h1>
+<p>Veri gir → faz, kılavuz kararı, SUT uygunluğu, eksik tetkik ve izlem planı → hastane sistemine yapıştırılacak not.</p></div>
+<div class="hb"><button type="button" id="bNew" class="pri">Yeni hasta</button><button type="button" id="bSample">Örnek doldur</button></div>
+</div></header>
+<nav class="scroll" aria-label="Bölümler"><a href="#veri">Veriler</a><a href="#kontrol">Kontrol listesi</a><a href="#sonuc">Karar</a><a href="#not">Not</a><a href="#algoritma">Algoritma</a><a href="#kaynak">Kaynaklar</a></nav>
+
+<div class="wrap">
+<form id="f" autocomplete="off" onsubmit="return false">
+<p class="sample" id="sampleLine">Form örnek bir hastayla açıldı (sizin örnek notunuzdaki Faz 1 hastası). “Yeni hasta” ile temizleyin. Veriler hiçbir yere gönderilmez, yalnızca bu sekmede kalır.</p>
+
+<fieldset id="veri"><legend>Hasta ve ziyaret</legend>
+<div class="g">
+<label>Yaş<input id="yas" inputmode="numeric"></label>
+<label>Cinsiyet<select id="cins"><option value="E">Erkek</option><option value="K">Kadın</option></select></label>
+<label>Tanı süresi (yıl)<input id="tanıYil" inputmode="decimal"></label>
+<label>Ziyaret<select id="vizit"><option value="kontrol">Düzenli kontrol</option><option value="ilk">İlk başvuru</option><option value="aksamis">Takibi aksamış / uzun aradan sonra</option></select></label>
+<label>Köken (NA kesme eşiği için)<select id="koken"><option value="avr">Türkiye / Avrupa</option><option value="asya">Asya</option><option value="afr">Afrika</option></select></label>
+<label>Gebelik durumu<select id="gebe"><option value="yok">Gebe değil</option><option value="gebe">Gebe</option><option value="plan">Gebelik planlıyor</option><option value="emzir">Emziriyor</option></select></label>
+<label>Gebelik haftası<input id="gebeHafta" inputmode="numeric"></label>
+</div>
+<div class="g" style="margin-top:10px">
+<label>Mevcut tedavi<select id="tedavi"><option value="yok">İlaçsız takip</option><option value="ETV">Entekavir</option><option value="TDF">Tenofovir disoproksil (TDF)</option><option value="TAF">Tenofovir alafenamid (TAF)</option><option value="PEG">Pegile interferon</option><option value="eski">Lamivudin / telbivudin / adefovir</option></select></label>
+<label>Tedavi süresi (ay)<input id="tedSure" inputmode="numeric"></label>
+<label>İlaç uyumu<select id="uyum"><option value="iyi">İyi</option><option value="sorunlu">Doz atlıyor / sorunlu</option></select></label>
+<label>İlaç raporu bitiş tarihi<input id="rapor" type="date"></label>
+</div>
+</fieldset>
+
+<fieldset><legend>Viroloji ve laboratuvar</legend>
+<div class="g">
+<label>Tetkik tarihi<input id="labTarih" type="date"></label>
+<label>HBsAg<select id="hbsag"><option value="">—</option><option value="pos">Pozitif</option><option value="neg">Negatif</option></select></label>
+<label>HBeAg<select id="hbeag"><option value="">—</option><option value="pos">Pozitif</option><option value="neg">Negatif</option></select></label>
+<label>Anti-HBe<select id="antihbe"><option value="">—</option><option value="pos">Pozitif</option><option value="neg">Negatif</option></select></label>
+<label>Anti-HBs<select id="antihbs"><option value="">—</option><option value="pos">Pozitif</option><option value="neg">Negatif</option></select></label>
+<label>Anti-HBc total<select id="antihbc"><option value="">—</option><option value="pos">Pozitif</option><option value="neg">Negatif</option></select></label>
+<label>HBV DNA (IU/mL)<input id="dna" inputmode="decimal" placeholder="ör. 1,2e8 veya 25000"></label>
+<label class="ck" style="align-self:end"><input type="checkbox" id="dnaUnd">HBV DNA saptanmadı</label>
+<label>Önceki HBV DNA (IU/mL)<input id="dnaOnce" inputmode="decimal"></label>
+<label>Kantitatif HBsAg (IU/mL)<input id="qhbsag" inputmode="decimal"></label>
+</div>
+<p class="hint" id="dnaLog"></p>
+<div class="g" style="margin-top:6px">
+<label>ALT (U/L)<input id="alt" inputmode="decimal"></label>
+<label>Önceki ALT (U/L)<input id="altOnce" inputmode="decimal"></label>
+<label class="ck" style="align-self:end"><input type="checkbox" id="alt3ay">Önceki ALT ≥3 ay önce</label>
+<label>Lab ALT ÜSD<input id="altUsd" inputmode="decimal" value="40"></label>
+<label>AST (U/L)<input id="ast" inputmode="decimal"></label>
+<label>Lab AST ÜSD<input id="astUsd" inputmode="decimal" value="40"></label>
+<label>Trombosit (10³/µL)<input id="plt" inputmode="decimal"></label>
+<label>Albümin (g/dL)<input id="alb" inputmode="decimal"></label>
+<label>T. bilirubin (mg/dL)<input id="bil" inputmode="decimal"></label>
+<label>INR<input id="inr" inputmode="decimal"></label>
+<label>PT uzaması (sn)<input id="pt" inputmode="decimal"></label>
+<label>Kreatinin (mg/dL)<input id="kre" inputmode="decimal"></label>
+<label>eGFR (mL/dk/1,73m²)<input id="egfr" inputmode="decimal"></label>
+<label>Fosfat (mg/dL)<input id="fos" inputmode="decimal"></label>
+<label>AFP (ng/mL)<input id="afp" inputmode="decimal"></label>
+</div>
+<div class="g" style="margin-top:10px">
+<label>Kılavuz kararı için ALT ÜSD<select id="ulnMod"><option value="lab">Laboratuvar ÜSD (SUT da bunu kullanır)</option><option value="aasld">AASLD 2025: E 35 / K 25</option><option value="who">WHO 2024: E 30 / K 19</option></select></label>
+</div>
+<div class="calc" id="calc"></div>
+</fieldset>
+
+<fieldset><legend>Fibroz, görüntüleme, koenfeksiyon</legend>
+<div class="g">
+<label>Elastografi LSM (kPa)<input id="lsm" inputmode="decimal"></label>
+<label>Biyopsi HAI (Ishak)<input id="hai" inputmode="numeric"></label>
+<label>Biyopsi fibroz (Ishak 0–6)<input id="fib" inputmode="numeric"></label>
+<label>Son USG tarihi<input id="usgTarih" type="date"></label>
+<label>USG bulgusu<select id="usg"><option value="">—</option><option value="normal">Normal</option><option value="steatoz">Steatoz</option><option value="kronik">Kronik KC hastalığı / siroz bulgusu</option><option value="kitle">Fokal lezyon / kitle</option></select></label>
+<label>Anti-HDV<select id="hdv"><option value="">—</option><option value="neg">Negatif</option><option value="pos">Pozitif</option></select></label>
+<label>Anti-HCV<select id="hcv"><option value="">—</option><option value="neg">Negatif</option><option value="pos">Pozitif</option></select></label>
+<label>Anti-HIV<select id="hiv"><option value="">—</option><option value="neg">Negatif</option><option value="pos">Pozitif</option></select></label>
+<label>Anti-HAV IgG<select id="hav"><option value="">—</option><option value="pos">Pozitif (bağışık)</option><option value="neg">Negatif</option></select></label>
+</div>
+</fieldset>
+
+<fieldset><legend>Klinik durum ve risk</legend>
+<div class="ckl">
+<label class="ck"><input type="checkbox" id="siroz">Siroz (klinik / radyolojik / histolojik)</label>
+<label class="ck"><input type="checkbox" id="dekomp">Dekompansasyon (asit, varis kanaması, ensefalopati, sarılık)</label>
+<label class="ck"><input type="checkbox" id="hcc">HCC öyküsü / mevcut HCC</label>
+<label class="ck"><input type="checkbox" id="aile">Ailede HCC veya siroz</label>
+<label class="ck"><input type="checkbox" id="ekstra">Ekstrahepatik tutulum (GN, PAN, kriyoglobulinemi…)</label>
+<label class="ck"><input type="checkbox" id="metab">MASLD / diyabet / obezite</label>
+<label class="ck"><input type="checkbox" id="alkol">Riskli alkol kullanımı</label>
+<label class="ck"><input type="checkbox" id="bulas">Bulaş riski yüksek meslek (sağlık çalışanı vb.)</label>
+<label class="ck"><input type="checkbox" id="kemik">Osteoporoz, travma dışı kırık veya kronik steroid / kemik yoğunluğunu etkileyen ilaç</label>
+<label class="ck"><input type="checkbox" id="prot">Albüminüri / proteinüri</label>
+<label class="ck"><input type="checkbox" id="diyaliz">Diyaliz veya böbrek nakli</label>
+<label class="ck"><input type="checkbox" id="kanama">Biyopsiyi engelleyen durum (kanama diyatezi, KBY, yer kaplayan lezyon, ciddi psikiyatrik durum – kurul raporu)</label>
+</div>
+<div class="g" style="margin-top:10px">
+<label>İmmünsüpresif / kemoterapi planı<select id="imsup">
+<option value="yok">Yok</option>
+<option value="yuksek">Yüksek risk: anti-CD20 (rituksimab, obinutuzumab), HKHN, CAR-T, antrasiklin, ≥4 hf ≥20 mg/g prednizolon</option>
+<option value="orta">Orta risk: TNF-α inhibitörü, diğer biyolojikler, JAK/tirozin kinaz inh., ≥4 hf 10–20 mg/g prednizolon</option>
+<option value="dusuk">Düşük risk: metotreksat, azatiyoprin, kısa süreli / düşük doz steroid</option>
+</select></label>
+</div>
+</fieldset>
+
+<fieldset id="kontrol"><legend>Bu ziyaret kontrol listesi</legend>
+<p class="hint" style="margin-top:0">İşaretlediğiniz her madde nota eklenir. Duruma uymayan maddeler gizlenir.</p>
+<div id="ckl"></div>
+<label style="margin-top:10px">Nota eklenecek serbest metin<input id="serbest" placeholder="ör. ALT yüksekliği için hepatotoksik ilaç sorgulandı"></label>
+</fieldset>
+</form>
+
+<aside class="side" id="sonuc" aria-live="polite">
+<div class="box phase"><p class="k">Faz</p><h2 id="faz">—</h2><p id="fazAlt" style="margin:0;font-size:15px"></p>
+<label style="margin-top:10px;color:inherit">Fazı elle belirle<select id="fazElle"><option value="">Otomatik</option><option>Faz 1 – HBeAg-pozitif kronik enfeksiyon (eski: immün toleran)</option><option>Faz 2 – HBeAg-pozitif kronik hepatit</option><option>Faz 3 – HBeAg-negatif kronik enfeksiyon (eski: inaktif taşıyıcı)</option><option>Faz 4 – HBeAg-negatif kronik hepatit</option><option>Faz 5 – HBsAg-negatif faz (anti-HBc pozitif)</option><option>Belirsiz (gri) zon – faz geçişi olası</option></select></label>
+</div>
+<div class="box dec" id="decBox"></div>
+<div class="box dec" id="sutBox"></div>
+<div class="box dec" id="planBox"></div>
+<div class="box dec" id="not">
+<div class="noteh"><h3 style="margin:0">Hasta notu</h3>
+<div class="seg" role="group" aria-label="Not biçimi"><button type="button" id="fmtKisa" aria-pressed="true">Kısa paragraf</button><button type="button" id="fmtUzun" aria-pressed="false">Yapılandırılmış</button></div></div>
+<textarea id="note" aria-label="Oluşturulan not"></textarea>
+<div class="noteh" style="margin-top:8px"><span id="copyMsg"></span><div class="hb"><button type="button" id="bRegen">Yeniden oluştur</button><button type="button" id="bCopy" class="pri">Kopyala</button></div></div>
+<p class="hint">Not, veriler değiştikçe yenilenir. Elle düzenlemeye başladığınızda otomatik yenileme durur; “Yeniden oluştur” ile geri alırsınız.</p>
+</div>
+</aside>
+</div>
+
+<section class="full" id="algoritma">
+<h2>Karar algoritması (özet)</h2>
+<div class="flow">
+<div class="step em"><h4>1 · Her HBsAg (+) hastada başlangıç</h4><ul><li>HBeAg / anti-HBe, HBV DNA, qHBsAg</li><li>ALT, AST, hemogram, albümin, bilirubin, INR, kreatinin/eGFR, fosfat</li><li>Anti-HDV (herkese bir kez), anti-HCV, anti-HIV, anti-HAV IgG</li><li>USG, FIB-4/APRI, elastografi</li><li>Alkol, MASLD/metabolik risk, aile öyküsü</li></ul></div>
+<div class="step"><h4>2 · Hemen tedavi (EASL 2025)</h4><ul><li>Dekompanse siroz: DNA'dan bağımsız</li><li>Siroz / ileri fibroz (LSM ≥8 kPa) + saptanabilir DNA</li><li>DNA ≥2.000 + ALT &gt;ÜSD</li><li>DNA ≥2.000 + anlamlı fibroz (LSM ≥7 kPa, Metavir ≥F2)</li><li>HCC, HIV koinfeksiyonu, ekstrahepatik bulgu, immünsüpresyon</li><li>Gebe + DNA ≥200.000 IU/mL → 24–28. hf TDF</li></ul></div>
+<div class="step pk"><h4>3 · Düşünülebilir (paylaşılmış karar)</h4><ul><li>Faz 1: yaş &gt;30–40, ailede HCC/siroz, bulaş riski</li><li>DNA &lt;2.000 + kalıcı ALT yüksekliği (diğer nedenler dışlanınca)</li><li>WHO 2024: APRI &gt;0,5 tek başına; MASLD/diyabet gibi eşlik eden hastalık</li><li>Gri zon (AASLD 2025)</li></ul></div>
+<div class="step"><h4>4 · SUT 4.2.13.1 – geri ödeme</h4><ul><li>Şart: HBV DNA ≥2.000 IU/mL ve</li><li>Biyopsi HAI ≥6 veya fibroz ≥2 (Ishak), <b>ya da</b></li><li>≥3 ay arayla 2 kez ALT &gt;ÜSD + FIB-4 &gt;1,45 veya APRI &gt;0,5, <b>ya da</b></li><li>&gt;40 yaş + DNA ≥20.000 → biyopsisiz oral</li><li>Siroz + DNA (+); İS/KT'de koşulsuz</li></ul></div>
+<div class="step"><h4>5 · İlaç seçimi</h4><ul><li>Entekavir 0,5 mg (aç karna) veya TDF 245 mg</li><li>TAF 25 mg: SUT'ta kemik/böbrek koşulu gerekir</li><li>Gebelik: TDF (TAF alternatif)</li><li>PegIFN: seçilmiş, sirozsuz hastalar, en fazla 48 hf</li><li>Lamivudin, adefovir, telbivudin artık önerilmiyor</li></ul></div>
+<div class="step pk"><h4>6 · İzlem ve kesme</h4><ul><li>Tedavisiz: 3–12 ayda ALT, 6–12 ayda DNA (faza göre)</li><li>Tedavide: 3–6 ayda DNA/ALT, 6–12 ayda böbrek</li><li>HCC: siroz veya PAGE-B ≥10 → 6 ayda USG ± AFP</li><li>NA kesme: HBsAg kaybı (6 ay arayla 2 kez) ya da HBeAg(−), sirozsuz, qHBsAg &lt;1.000 (Asya &lt;100)</li></ul></div>
+</div>
+
+<h2 id="kaynak">Kaynaklar ve eşikler</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Konu</th><th>Eşik / kural</th><th>Kaynak</th></tr></thead>
+<tbody>
+<tr><td>Tedavi eşiği</td><td>HBV DNA ≥2.000 IU/mL + ALT &gt;ÜSD ve/veya anlamlı fibroz; sirozda saptanabilir DNA yeterli</td><td>EASL 2025</td></tr>
+<tr><td>Fibroz eşikleri</td><td>LSM ≥7 kPa anlamlı fibroz (≈Metavir F2); LSM ≥8 kPa ileri fibroz/siroz eşdeğeri</td><td>EASL 2025</td></tr>
+<tr><td>ALT ÜSD</td><td>EASL evrensel değer koymaz (40 geleneksel); AASLD 2025: 35/25; WHO 2024: 30/19</td><td>EASL 2025, AASLD 2025, WHO 2024</td></tr>
+<tr><td>Genişletilmiş endikasyon</td><td>APRI &gt;0,5 veya LSM &gt;7 kPa; HIV/HCV koinfeksiyonu; ailede HCC/siroz; eşlik eden hastalık; immünsüpresyon; ekstrahepatik bulgu</td><td>WHO 2024</td></tr>
+<tr><td>Gebelik</td><td>HBV DNA ≥200.000 IU/mL → 24–28. haftadan itibaren TDF; yenidoğana ilk 12 saatte HBIG + aşı</td><td>EASL 2025</td></tr>
+<tr><td>NA kesme</td><td>HCC, dekompanse siroz, HIV'de kesilmez; HBsAg kaybı 6 ay arayla 2 kez; kompanse sirozda anti-HBs serokonversiyonu veya ≥12 ay konsolidasyon; qHBsAg &lt;1.000 (Asya &lt;100); kesince ilk 6 ay ayda bir, sonra 12–24 ay 3 ayda bir; DNA &gt;10.000 → yeniden tedavi düşün, ≥100.000 olmadan başla</td><td>EASL 2025</td></tr>
+<tr><td>HCC sürveyansı</td><td>Siroz veya (NA altında) PAGE-B ≥10 → 6 ayda bir USG ± AFP</td><td>EASL 2025</td></tr>
+<tr><td>SUT başlama</td><td>DNA ≥2.000 + (biyopsi HAI ≥6 / fibroz ≥2 · ya da ≥3 ay arayla ALT &gt;ÜSD + FIB-4 &gt;1,45 / APRI &gt;0,5 · ya da &gt;40 yaş + DNA ≥20.000 oral)</td><td>SUT 4.2.13.1 (RG 02.11.2024/32710)</td></tr>
+<tr><td>SUT siroz</td><td>DNA (+) yeterli; biyopsisiz siroz için trombosit &lt;150.000 veya PT ≥3 sn uzama</td><td>SUT 4.2.13.1.1</td></tr>
+<tr><td>SUT İS / KT</td><td>HBsAg (+): koşulsuz, tedavi süresince + bitiminden sonra en fazla 12 ay; HBsAg (−) anti-HBc veya DNA (+): ETV/TDF/TAF</td><td>SUT 4.2.13.1.2</td></tr>
+<tr><td>SUT TAF</td><td>Kronik steroid/kemik yoğunluğunu etkileyen ilaç, travma dışı kırık, osteoporoz, GFR &lt;60, fosfat &lt;2,5 mg/dL, albüminüri/proteinüri, diyaliz, böbrek nakli</td><td>SUT 4.2.13.1 (RG 16.06.2020)</td></tr>
+<tr><td>SUT rapor</td><td>Gastroenteroloji veya enfeksiyon hastalıkları uzmanı raporu; ilk rapor en fazla 6 ay, sonra 1 yıl; her yenilemede HBsAg ve anti-HBs durumu yazılır; anti-HBs (+) olduktan sonra en fazla 12 ay</td><td>SUT 4.2.13, 4.2.13.1</td></tr>
+<tr><td>SUT biyopsi muafiyeti</td><td>PT &gt;3 sn uzama, trombosit &lt;80.000, kanama diyatezi, KBY/böbrek nakli, siroz, gebelik vb. → biyopsi şartı aranmaz, raporda açıkça yazılır</td><td>SUT 4.2.13.1.4</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Bağlantılar: <a href="https://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext">EASL CPG HBV 2025 (J Hepatol)</a> · <a href="https://www.who.int/publications/i/item/9789240090903">WHO HBV kılavuzu 2024</a> · <a href="https://www.klimik.org.tr/2024/11/04/saglik-uygulama-tebligi-sut-guncellendi-kronik-hepatit-b-tedavisi-icin-yapilan-degisiklikler/">KLİMİK: 2 Kasım 2024 SUT değişikliği</a> · <a href="https://www.tkad.org.tr/viral-hepatit-tedavisinde-saglik-uygulama-tebligi-degisti/">TKAD: TAF ile ilgili SUT değişikliği</a> · <a href="https://www.resmigazete.gov.tr/">Resmî Gazete</a></p>
+<div class="disc"><b>Karar destek aracıdır, nihai karar hekimindir.</b> SUT metni sık değişir; kurallar Aralık 2026 itibarıyla bulunabilen son metne (2 Kasım 2024 değişikliği) göre kodlandı. Reçete/rapor öncesi güncel SUT'u ve ilaç doz ayarlarını ürün bilgisinden teyit edin. Araç 18 yaş üstü erişkinler içindir; çocuk kriterleri farklıdır.</div>
+</section>
+<footer>Hasta verisi kaydedilmez ve hiçbir sunucuya gönderilmez. Sayfayı kapatınca girilenler silinir.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const val=i=>$(i)?.value??'';
+const chk=i=>!!$(i)?.checked;
+function num(i){let s=(val(i)||'').trim().replace(/\s/g,'');if(!s)return null;
+ if(/e/i.test(s))s=s.replace(',','.');else if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');
+ const n=Number(s);return isFinite(n)?n:null}
+const fmt=(n,d=0)=>n==null?'—':n.toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const fmtDna=n=>n==null?'—':n>=1e6?n.toExponential(1).replace('.',',').replace('e+',' × 10^'):fmt(n);
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const pDate=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const trDate=s=>{const d=pDate(s);return d?d.toLocaleDateString('tr-TR'):''};
+const monthsSince=s=>{const d=pDate(s);return d?(today()-d)/(30.44*864e5):null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DRUG={ETV:'entekavir 0,5 mg/gün',TDF:'tenofovir disoproksil fumarat 245 mg/gün',TAF:'tenofovir alafenamid 25 mg/gün',PEG:'pegile interferon',eski:'lamivudin/telbivudin/adefovir'};
+const missOff=new Set();const touched=new Set();
+let fmtMode='kisa',noteDirty=false;
+
+function data(){
+ const d={yas:num('yas'),cins:val('cins'),tanı:num('tanıYil'),vizit:val('vizit'),koken:val('koken'),gebe:val('gebe'),gh:num('gebeHafta'),
+ ted:val('tedavi'),tedSure:num('tedSure'),uyum:val('uyum'),rapor:val('rapor'),labTarih:val('labTarih'),
+ hbsag:val('hbsag'),hbeag:val('hbeag'),antihbe:val('antihbe'),antihbs:val('antihbs'),antihbc:val('antihbc'),
+ dnaUnd:chk('dnaUnd'),dnaRaw:num('dna'),dnaOnce:num('dnaOnce'),qhbsag:num('qhbsag'),
+ alt:num('alt'),altOnce:num('altOnce'),alt3ay:chk('alt3ay'),altUsd:num('altUsd')||40,ast:num('ast'),astUsd:num('astUsd')||40,
+ plt:num('plt'),alb:num('alb'),bil:num('bil'),inr:num('inr'),pt:num('pt'),kre:num('kre'),egfr:num('egfr'),fos:num('fos'),afp:num('afp'),
+ lsm:num('lsm'),hai:num('hai'),fib:num('fib'),usgTarih:val('usgTarih'),usg:val('usg'),hdv:val('hdv'),hcv:val('hcv'),hiv:val('hiv'),hav:val('hav'),
+ siroz:chk('siroz'),dekomp:chk('dekomp'),hcc:chk('hcc'),aile:chk('aile'),ekstra:chk('ekstra'),metab:chk('metab'),alkol:chk('alkol'),bulas:chk('bulas'),
+ kemik:chk('kemik'),prot:chk('prot'),diyaliz:chk('diyaliz'),kanama:chk('kanama'),imsup:val('imsup'),ulnMod:val('ulnMod')};
+ d.dna=d.dnaUnd?0:d.dnaRaw;
+ const m=d.ulnMod;d.uln=m==='aasld'?(d.cins==='K'?25:35):m==='who'?(d.cins==='K'?19:30):d.altUsd;
+ d.altHigh=d.alt==null?null:d.alt>d.uln;
+ d.altPersist=d.alt!=null&&d.altOnce!=null&&d.alt>d.uln&&d.altOnce>d.uln;
+ d.altHighLab=d.alt!=null&&d.alt>d.altUsd;
+ d.fib4=(d.yas&&d.ast&&d.plt&&d.alt)?d.yas*d.ast/(d.plt*Math.sqrt(d.alt)):null;
+ d.apri=(d.ast&&d.plt)?(d.ast/d.astUsd)/d.plt*100:null;
+ if(d.yas&&d.plt){let a=d.yas<30?0:d.yas<40?2:d.yas<50?4:d.yas<60?6:d.yas<70?8:10;a+=d.cins==='E'?6:0;a+=d.plt>=200?0:d.plt>=100?6:9;d.pageb=a}else d.pageb=null;
+ d.ileri=d.siroz||d.dekomp||(d.lsm!=null&&d.lsm>=8)||(d.fib!=null&&d.fib>=4)||d.usg==='kronik';
+ d.anlamli=d.ileri||(d.lsm!=null&&d.lsm>=7)||(d.fib!=null&&d.fib>=3);
+ d.onTx=d.ted!=='yok';
+ d.hccSurv=d.siroz||d.dekomp||d.hcc||(d.pageb!=null&&d.pageb>=10)||d.aile;
+ return d}
+
+function phase(d){
+ const man=val('fazElle');
+ let p='',alt='';
+ if(d.hbsag==='neg'){p=d.antihbc==='pos'?'Faz 5 – HBsAg-negatif faz (anti-HBc pozitif)':'HBsAg negatif';alt=d.antihbs==='pos'?'Anti-HBs pozitif.':''}
+ else if(d.onTx){p=`Kronik hepatit B – ${DRUG[d.ted]} tedavisi altında`;alt=d.tedSure!=null?`${fmt(d.tedSure)} aydır tedavide.`:''}
+ else if(!d.hbeag||d.dna==null||d.alt==null){p='Faz belirlenemedi';alt='HBeAg, HBV DNA ve ALT gerekli.'}
+ else if(d.hbeag==='pos'){
+  if(d.altHigh){p='Faz 2 – HBeAg-pozitif kronik hepatit';alt='HBeAg (+), ALT yüksek, HBV DNA yüksek.'}
+  else if(d.dna>=1e6){p='Faz 1 – HBeAg-pozitif kronik enfeksiyon (eski: immün toleran)';alt='HBeAg (+), yüksek HBV DNA, normal ALT.'}
+  else{p='Belirsiz (gri) zon – faz geçişi olası';alt='HBeAg (+), normal ALT ama HBV DNA <10⁶ IU/mL: HBeAg serokonversiyonu yaklaşıyor olabilir.'}}
+ else{
+  if(!d.altHigh&&d.dna<2000){p='Faz 3 – HBeAg-negatif kronik enfeksiyon (eski: inaktif taşıyıcı)';alt='HBeAg (−), HBV DNA <2.000 IU/mL, normal ALT.'}
+  else if(!d.altHigh&&d.dna<20000){p='Faz 3 – HBeAg-negatif kronik enfeksiyon (eski: inaktif taşıyıcı)';alt='HBV DNA 2.000–20.000 IU/mL ve normal ALT: anlamlı fibroz yoksa Faz 3 kabul edilir, yakın izlem.'}
+  else if(!d.altHigh){p='Belirsiz (gri) zon – faz geçişi olası';alt='HBeAg (−), HBV DNA ≥20.000 IU/mL, normal ALT.'}
+  else if(d.dna>=2000){p='Faz 4 – HBeAg-negatif kronik hepatit';alt='HBeAg (−), ALT yüksek, HBV DNA ≥2.000 IU/mL.'}
+  else{p='Belirsiz (gri) zon – faz geçişi olası';alt='ALT yüksek, HBV DNA <2.000 IU/mL: MASLD, alkol, ilaç, HDV gibi diğer nedenleri araştırın.'}}
+ if(man){alt=`Elle seçildi. Otomatik öneri: ${p}.`;p=man}
+ return{p,alt}}
+
+function decide(d,ph){
+ const T=[],C=[],N=[];const det=d.dna!=null&&d.dna>0;
+ if(d.hbsag==='neg'){
+  if(d.antihbc==='pos'&&d.imsup!=='yok'){
+   if(d.imsup==='yuksek')T.push('HBsAg (−)/anti-HBc (+) ve yüksek riskli immünsüpresyon: profilaksi (ETV/TDF/TAF), tedavi bitiminden sonra ≥12 ay (anti-CD20 için ≥18 ay).');
+   else C.push('HBsAg (−)/anti-HBc (+), orta/düşük riskli immünsüpresyon: 1–3 ayda HBsAg ve HBV DNA izlemi, pozitifleşirse hemen tedavi (alternatif: profilaksi).');}
+  else N.push('HBsAg negatif: kronik HBV tedavi kararı gerekmiyor. İmmünsüpresyon planlanırsa yeniden değerlendirin.');
+  return{level:T.length?'treat':C.length?'consider':'monitor',T,C,N}}
+ if(d.onTx)return null;
+ if(d.dna==null&&!d.dekomp)return{level:'unknown',T,C,N:['HBV DNA sonucu olmadan karar verilemez.']};
+ if(d.dekomp)T.push('Dekompanse siroz: HBV DNA düzeyinden bağımsız hemen NA (ETV/TDF/TAF); PegIFN kontrendike; transplant merkezi ile değerlendirin.');
+ else if(d.ileri&&det)T.push('Siroz / ileri fibroz (LSM ≥8 kPa, Ishak ≥F4) + saptanabilir HBV DNA (EASL 2025).');
+ else if(d.ileri)C.push('Siroz/ileri fibroz, HBV DNA saptanmıyor: AASLD 2025 ve WHO 2024 DNA\'dan bağımsız tedaviyi önerir; EASL saptanabilir DNA arar. Hassas yöntemle DNA tekrarlayın.');
+ if(d.dna>=2000&&d.altHigh)T.push(`HBV DNA ≥2.000 IU/mL + ALT >ÜSD (${fmt(d.alt)} > ${fmt(d.uln)} U/L) (EASL 2025).`);
+ if(d.dna>=2000&&d.anlamli&&!d.ileri)T.push('HBV DNA ≥2.000 IU/mL + anlamlı fibroz (LSM ≥7 kPa / Ishak ≥F3) (EASL 2025).');
+ if(det&&(d.hcc||d.hiv==='pos'||d.ekstra)){const r=[d.hcc&&'HCC',d.hiv==='pos'&&'HIV koinfeksiyonu',d.ekstra&&'ekstrahepatik tutulum'].filter(Boolean).join(', ');T.push(`${r} + saptanabilir HBV DNA (EASL 2025).`)}
+ if(d.imsup!=='yok')T.push('HBsAg (+) ve planlanan immünsüpresyon/kemoterapi: başlamadan önce (ideal ≥1 hafta) ETV/TDF/TAF profilaksisi; bitiminden sonra ≥12 ay (anti-CD20 için ≥18 ay) sürdürün.');
+ if(d.gebe==='gebe'){
+  if(d.dna==null)N.push('Gebe: HBV DNA bakılmalı (≥200.000 IU/mL ise profilaksi).');
+  else if(d.dna>=200000)T.push(`Gebelik + HBV DNA ≥200.000 IU/mL: ${d.gh&&d.gh<24?'24–28. haftada':'hemen (24–28. hafta hedef)'} TDF başlayın (anneden bebeğe bulaş profilaksisi). Başka endikasyon yoksa doğumdan sonra 0–12 hafta içinde kesilebilir; kesince 3 ay yakın ALT/DNA izlemi.`);
+  N.push('Yenidoğana doğumdan sonraki ilk 12 saatte HBIG + HBV aşısı; emzirme kontrendike değil.')}
+ if(!T.length){
+  if(ph.startsWith('Faz 1')&&((d.yas!=null&&d.yas>30)||d.aile||d.ekstra||d.bulas))C.push(`Faz 1, seçilmiş hastada tedavi düşünülebilir (EASL 2025 koşullu öneri): ${[d.yas>30&&`yaş ${d.yas} >30 (AASLD 2025: ≥40 yaşta koşullu)`,d.aile&&'ailede HCC/siroz',d.ekstra&&'ekstrahepatik tutulum',d.bulas&&'bulaş riski yüksek meslek'].filter(Boolean).join(', ')}.`);
+  if(det&&d.aile&&!ph.startsWith('Faz 1'))C.push('Ailede HCC/siroz + saptanabilir DNA: tedavi düşünülebilir (WHO 2024).');
+  if(det&&d.dna<2000&&d.altPersist)C.push('HBV DNA <2.000 IU/mL + kalıcı ALT yüksekliği: diğer nedenler (MASLD, alkol, ilaç, HDV, otoimmün) dışlandıktan sonra tedavi düşünülebilir (EASL 2025).');
+  if(det&&((d.apri!=null&&d.apri>0.5)||(d.lsm!=null&&d.lsm>7))&&!d.anlamli)C.push(`WHO 2024: APRI >0,5 veya LSM >7 kPa tek başına tedavi endikasyonu (APRI ${fmt(d.apri,2)}). Elastografi ile doğrulayın.`);
+  if(det&&d.metab)C.push('MASLD/diyabet gibi eşlik eden hastalık + saptanabilir DNA: WHO 2024 tedaviyi önerir; EASL fibroz değerlendirmesiyle karar verir.');
+  if(d.hcv==='pos')C.push('HCV koinfeksiyonu: WHO 2024 HBV tedavisini önerir; HCV DAA tedavisi sırasında HBV reaktivasyonuna karşı izlem/profilaksi.');
+  if(ph.startsWith('Belirsiz')&&d.dna>=2000)C.push('Gri zon: 3 ayda bir ALT/DNA ile yakın izlem ve fibroz değerlendirmesi; AASLD 2025 paylaşılmış kararla tedaviyi koşullu önerir.');}
+ if(d.hdv==='pos')N.push('Anti-HDV (+): HDV RNA isteyin; HDV RNA (+) ise bulevirtid / PegIFN açısından değerlendirin (ayrı SUT maddesi).');
+ if(d.alkol)N.push('Riskli alkol kullanımı: fibroz ilerlemesini hızlandırır, bırakma desteği.');
+ const level=T.length?'treat':C.length?'consider':'monitor';
+ if(level==='monitor')N.unshift(ph.startsWith('Faz 3')?'Faz 3: antiviral endikasyonu yok; izlem. HBsAg <1.000 IU/mL ve DNA <2.000 ise izlem aralığı 12 aya uzatılabilir.':ph.startsWith('Faz 1')?'Faz 1 (<30 yaş, risk faktörü yok): izlem; 3–6 ayda ALT.':'Mevcut verilerle antiviral endikasyonu yok; izlem.');
+ return{level,T,C,N}}
+
+function sut(d){
+ const it=[];const det=d.dna!=null&&d.dna>0;const yes=b=>b===null?'na':b?'ok':'no';
+ const pos=d.hbsag==='pos';
+ const isPath=d.imsup!=='yok'&&(pos||(d.hbsag==='neg'&&d.antihbc==='pos'));
+ const sirozPath=(d.siroz||d.dekomp)&&det;
+ const dna2k=d.dna==null?null:d.dna>=2000;
+ const bx=(d.hai==null&&d.fib==null)?null:((d.hai||0)>=6||(d.fib||0)>=2);
+ const nit=(d.fib4==null&&d.apri==null)?null:((d.fib4||0)>1.45||(d.apri||0)>0.5);
+ const altP=d.alt==null||d.altOnce==null?null:(d.alt>d.altUsd&&d.altOnce>d.altUsd&&d.alt3ay);
+ const a40=d.yas==null||d.dna==null?null:(d.yas>40&&d.dna>=20000);
+ const bxC=(d.pt!=null&&d.pt>3)||(d.plt!=null&&d.plt<80)||d.diyaliz||d.siroz||d.dekomp||d.gebe==='gebe'||d.kanama;
+ it.push([yes(dna2k),`HBV DNA ≥2.000 IU/mL (${fmtDna(d.dna)})`]);
+ it.push([yes(bx),`Biyopsi: HAI ≥6 veya fibroz ≥2 (Ishak)${bx==null?' – biyopsi yok':''}`]);
+ it.push([altP==null||nit==null?'na':(altP&&nit?'ok':'no'),`≥3 ay arayla iki kez ALT > lab ÜSD (${fmt(d.altOnce)} → ${fmt(d.alt)} / ${fmt(d.altUsd)}) ve FIB-4 >1,45 (${fmt(d.fib4,2)}) veya APRI >0,5 (${fmt(d.apri,2)})`]);
+ it.push([yes(a40),`>40 yaş + HBV DNA ≥20.000 IU/mL → biyopsisiz oral antiviral`]);
+ if(d.siroz||d.dekomp){const sc=(d.plt!=null&&d.plt<150)||(d.pt!=null&&d.pt>=3);it.push([det?'ok':'no',`Siroz + HBV DNA (+)${(d.fib==null||d.fib<5)?` · biyopsisiz siroz kanıtı (trombosit <150.000 veya PT ≥3 sn): ${sc?'var':'yok/eksik'}`:''}`])}
+ if(bxC)it.push(['ok','Biyopsi kontrendikasyonu var → biyopsi şartı aranmaz (gerekçe raporda açıkça yazılmalı)']);
+ if(d.imsup!=='yok')it.push([isPath?'ok':'no','İmmünsüpresif/KT: HBsAg (+) koşulsuz; HBsAg (−) anti-HBc/DNA (+) ise ETV/TDF/TAF; bitiminden sonra en fazla 12 ay']);
+ const uygun=isPath||sirozPath||(dna2k&&(bx||(altP&&nit)||a40||bxC));
+ const yol=isPath?'4.2.13.1.2 (immünsüpresyon)':sirozPath?'4.2.13.1.1 (siroz)':!dna2k?'':bx?'biyopsi kriteri':(altP&&nit)?'ALT + FIB-4/APRI kriteri':a40?'>40 yaş + DNA ≥20.000':bxC?'biyopsi muafiyeti':'';
+ const peg=pos&&!d.siroz&&!d.dekomp&&d.alt!=null&&d.alt>2*d.altUsd&&d.dna!=null&&((d.hbeag==='neg'&&d.dna<=1e7)||(d.hbeag==='pos'&&d.dna<=1e9));
+ const taf=d.kemik||d.prot||d.diyaliz||(d.egfr!=null&&d.egfr<60)||(d.fos!=null&&d.fos<2.5);
+ return{it,uygun,yol,peg,taf}}
+
+function drug(d,s){
+ const r=[];
+ if(d.gebe==='gebe'||d.gebe==='plan')r.push('Gebelik/gebelik planı: TDF 245 mg tercih (TAF alternatif); entekavir gebelikte önerilmez.');
+ else{
+  const renal=(d.egfr!=null&&d.egfr<60)||d.prot||d.diyaliz||(d.fos!=null&&d.fos<2.5)||d.kemik||(d.yas!=null&&d.yas>60);
+  if(renal)r.push(`Böbrek/kemik riski${d.yas>60?' veya >60 yaş':''}: entekavir 0,5 mg veya TAF 25 mg tercih; TDF'den kaçının. SUT'ta TAF ${s.taf?'koşulu SAĞLANIYOR':'koşulu sağlanmıyor (kemik/böbrek kriteri yok) → entekavir'}.`);
+  else r.push('Birinci seçenek: entekavir 0,5 mg (aç karna, yemekten ≥2 saat önce/sonra) veya TDF 245 mg. TAF SUT koşulu olmadan karşılanmaz.');
+  if(d.dekomp)r.push('Dekompanse sirozda entekavir 1 mg veya TDF/TAF; laktik asidoz açısından izlem.');}
+ if(d.egfr!=null&&d.egfr<50)r.push(`eGFR ${fmt(d.egfr)}: doz ayarı gerekir (ETV 30–49: 0,25 mg/g; 10–29: 0,15 mg/g; <10/HD: 0,05 mg/g · TDF 30–49: 48 saatte bir; 10–29: 72–96 saatte bir · TAF eGFR ≥15'te ayar yok). Ürün bilgisinden teyit edin.`);
+ if(s.peg)r.push('PegIFN (SUT: ALT >2×ÜSD, HBeAg(−) DNA ≤10⁷ / HBeAg(+) ≤10⁹; en fazla 48 hafta) sirozsuz, genç ve istekli hastada seçenek.');
+ return r}
+
+function onTx(d){
+ const r=[];const sup=d.dnaUnd||(d.dna!=null&&d.dna<20);
+ if(d.ted==='eski')r.push('Lamivudin/telbivudin/adefovir artık önerilmiyor (EASL 2025): entekavir/TDF/TAF\'a geçiş düşünün (lamivudin direncinde TDF/TAF).');
+ if(d.dna==null)r.push('Güncel HBV DNA yok: isteyin.');
+ else if(sup)r.push('Virolojik yanıt var (HBV DNA saptanmıyor). Tedaviye devam.');
+ else{
+  if(d.dnaOnce!=null&&(d.dnaOnce===0||d.dna>=10*d.dnaOnce))r.push('Virolojik kırılma şüphesi (DNA yeniden pozitif / ≥10 kat artış): önce uyum; direnç testi. SUT: bu durumda antiviraller arasında geçiş veya ekleme yapılabilir (gerekçe rapora).');
+  else if(d.tedSure!=null&&d.tedSure>=12)r.push(`12. ayda HBV DNA hâlâ pozitif (${fmtDna(d.dna)} IU/mL): parsiyel yanıt. Uyumu sorgulayın. SUT: TDF/TAF/ETV ile 1. yıl sonunda DNA pozitifse antiviraller arasında geçiş veya kombinasyon yapılabilir.`);
+  else r.push('HBV DNA düşüyor mu? 3–6 ayda tekrar; 12. ayda değerlendirin.');}
+ if(d.uyum==='sorunlu')r.push('Uyum sorunu: ilacı kendi kendine kesmenin ciddi alevlenme riskini anlatın; hatırlatıcı/düzenli reçete.');
+ if(d.hbsag==='neg')r.push(`HBsAg kaybı! 6 ay arayla teyit edin. EASL: teyitli HBsAg kaybında NA kesilebilir (kompanse sirozda anti-HBs serokonversiyonu veya ≥12 ay konsolidasyon sonrası). SUT: anti-HBs pozitifleştikten sonra en fazla 12 ay daha karşılanır${d.antihbs==='pos'?' (anti-HBs pozitif)':''}.`);
+ else if(d.hbeag==='neg'&&sup&&!d.siroz&&!d.dekomp&&!d.hcc&&d.hiv!=='pos'&&d.qhbsag!=null){
+  const th=d.koken==='asya'?100:1000;
+  if(d.qhbsag<th)r.push(`NA kesme düşünülebilir (EASL 2025): HBeAg(−), sirozsuz, DNA baskılı, qHBsAg ${fmt(d.qhbsag)} < ${th} IU/mL. Deneyimli merkezde, paylaşılmış kararla; kesince ilk 6 ay ayda bir, sonra 12–24 ay 3 ayda bir ALT/DNA; DNA >10.000 → yeniden tedavi düşün, ≥100.000 olmadan başla. SUT: HBsAg (+) hastada kesme kararı klinik/lab/görüntüleme ile verilir ve raporda belirtilir.`);}
+ if(d.ted==='TDF')r.push('TDF: 6–12 ayda kreatinin/eGFR, fosfat, idrar protein (risk varsa 3 ayda).');
+ if(d.hbeag==='pos')r.push('HBeAg (+): 6–12 ayda HBeAg/anti-HBe; serokonversiyon sonrası ≥12 ay konsolidasyon.');
+ if(d.rapor){const m=monthsSince(d.rapor);if(m!=null&&m>-1.2)r.push(m>0?'İlaç raporunun süresi DOLMUŞ: yenileyin; HBsAg ve anti-HBs durumunu rapora yazın.':'İlaç raporu 1 ay içinde bitiyor: yenileme için HBsAg ve anti-HBs sonucu hazır olsun.')}
+ return r}
+
+function missing(d){
+ const m=[];const add=(k,t)=>m.push({k,t});
+ if(!d.hbsag)add('hbsag','HBsAg');
+ if(d.hbsag!=='neg'){
+ if(!d.hbeag||!d.antihbe)add('hbe','HBeAg / anti-HBe');
+ if(d.dna==null||(monthsSince(d.labTarih)??0)>(d.onTx?6:12))add('dna','HBV DNA');
+ if(d.alt==null||d.ast==null)add('kc','ALT, AST');
+ if(d.plt==null)add('hemo','Hemogram');
+ if(d.alb==null||d.bil==null||d.inr==null)add('sentez','Albümin, bilirubin, INR');
+ if(d.kre==null&&d.egfr==null)add('kre','Kreatinin / eGFR');
+ if((d.ted==='TDF'||d.ted==='TAF')&&d.fos==null)add('fos','Fosfat, tam idrar tetkiki');
+ if(!d.hdv)add('hdv','Anti-HDV');
+ if(!d.hcv)add('hcv','Anti-HCV');
+ if(!d.hiv)add('hiv','Anti-HIV');
+ if(!d.hav)add('hav','Anti-HAV IgG');
+ if(d.qhbsag==null)add('qhbs','Kantitatif HBsAg');
+ if(d.lsm==null&&d.fib==null)add('lsm','Elastografi (FibroScan)');
+ const u=monthsSince(d.usgTarih);
+ if(d.hccSurv){if(u==null||u>=5.5)add('usg','Batın USG + AFP (HCC sürveyansı)')}
+ else if(u==null||u>=12)add('usg','Batın USG');
+ if(d.metab||d.usg==='steatoz')add('met','Açlık glukozu / HbA1c, lipid profili');}
+ if(d.hbsag==='neg'&&!d.antihbs)add('antihbs','Anti-HBs');
+ return m}
+
+function plan(d,ph,dec){
+ let iv='6 ay',why='';const ft=[];
+ if(!d.onTx&&dec&&dec.level==='treat'){iv='2–4 hafta';why='tedavi başlangıcı / rapor işlemleri'}
+ else if(missing(d).filter(x=>!missOff.has(x.k)).length&&(d.vizit!=='kontrol'||chk('c_eksik'))){iv='1 ay';why='istenen tetkiklerin sonuçlarıyla'}
+ else if(d.onTx){iv=(d.tedSure!=null&&d.tedSure<12)||d.dna==null||d.dna>0?'3 ay':'6 ay';why='tedavi izlemi'}
+ else if(dec&&dec.level==='treat'){iv='2–4 hafta';why='tedavi başlangıcı / rapor işlemleri'}
+ else if(ph.startsWith('Faz 1')){iv='3–6 ay';why='ALT 3–6 ayda, HBV DNA 6–12 ayda, fibroz yılda bir'}
+ else if(ph.startsWith('Faz 3')){iv=d.dna>=2000?'3 ay':(d.qhbsag!=null&&d.qhbsag<1000?'12 ay':'6 ay');why=d.dna>=2000?'ilk yıl 3 ayda ALT, 6 ayda DNA; sonra 6–12 ay':'ALT ve HBV DNA 6–12 ayda, fibroz 2–3 yılda bir'}
+ else if(ph.startsWith('Belirsiz')||dec?.level==='consider'){iv='3 ay';why='yakın izlem'}
+ else if(ph.startsWith('Faz 5')){iv=d.imsup!=='yok'?'1–3 ay':'12 ay';why=d.imsup!=='yok'?'HBsAg/HBV DNA izlemi (reaktivasyon)':''}
+ if(d.gebe==='gebe'&&d.dna!=null&&d.dna>=200000){iv='1 ay';why='gebelikte profilaksi'}
+ const sel=val('kontrol');if(sel)iv=sel;
+ if(d.hccSurv)ft.push(`HCC sürveyansı: 6 ayda bir USG ± AFP (${[d.siroz&&'siroz',d.pageb>=10&&`PAGE-B ${d.pageb}`,d.aile&&'ailede HCC'].filter(Boolean).join(', ')})`);
+ else if(d.pageb!=null)ft.push(`PAGE-B ${d.pageb} (<10): rutin HCC sürveyansı gerekmiyor (EASL 2025); yaşla yeniden hesaplayın.`);
+ if(d.siroz)ft.push('Siroz: varis taraması (endoskopi veya Baveno VII: LSM <20 kPa ve trombosit >150.000 ise ertelenebilir).');
+ if(!d.onTx&&d.hbsag!=='neg')ft.push('Her kontrolde ALT; faz değişimi (HBeAg serokonversiyonu, DNA/ALT artışı) açısından değerlendirme.');
+ return{iv,why,ft}}
+
+/* Kontrol listesi */
+const CK=[
+ {g:'Danışmanlık',id:'c_bilgi',t:'Hastalık, doğal seyir ve düzenli takibin önemi anlatıldı',n:'hastalık hakkında bilgi verildi'},
+ {g:'Danışmanlık',id:'c_bulas',t:'Bulaş ve korunma: jilet/diş fırçası paylaşmama, kan-organ bağışı yapmama, partner aşısı, güvenli cinsellik',n:'bulaş yolları ve korunma önlemleri anlatıldı'},
+ {g:'Danışmanlık',id:'c_alkol',t:'Alkolden uzak durma, sigarayı bırakma',n:'alkol ve sigaradan uzak durması önerildi'},
+ {g:'Danışmanlık',id:'c_metab',t:'Kilo, diyabet, lipid kontrolü (MASLD)',n:'metabolik risk faktörlerinin kontrolü önerildi'},
+ {g:'Danışmanlık',id:'c_ilac',t:'Hepatotoksik ilaç ve bitkisel ürünlerden kaçınma',n:'hepatotoksik ilaç ve bitkisel ürünler konusunda uyarıldı'},
+ {g:'Danışmanlık',id:'c_imsup',t:'İmmünsüpresif/kemoterapi öncesi hekime HBV durumunu bildirmesi',n:'immünsüpresif tedavi öncesi HBV durumunu bildirmesi gerektiği anlatıldı'},
+ {g:'Danışmanlık',id:'c_uyum',t:'İlaç uyumu; ilacı kendiliğinden kesmeme (alevlenme riski)',n:'ilaç uyumu ve tedaviyi kendiliğinden bırakmaması konusunda bilgilendirildi',w:d=>d.onTx},
+ {g:'Danışmanlık',id:'c_gebe',t:'Gebelik planı: gebelikte HBV DNA, gerekirse TDF; bebeğe ilk 12 saatte HBIG + aşı',n:'gebelik ve yenidoğan immünoprofilaksisi konusunda bilgi verildi',w:d=>d.cins==='K'&&(d.yas==null||d.yas<50)},
+ {g:'Tarama ve aşı',id:'c_aile',t:'Aile (1. derece), ev içi ve cinsel temaslı taraması (HBsAg, anti-HBs, anti-HBc); seronegatiflere aşı',n:'aile taraması önerildi'},
+ {g:'Tarama ve aşı',id:'c_hav',t:'Anti-HAV IgG negatifse hepatit A aşısı',n:'hepatit A aşısı önerildi',w:d=>d.hav!=='pos'},
+ {g:'Tarama ve aşı',id:'c_eksik',t:'Eksik tetkikler istendi (listesi otomatik)',n:'__eksik'},
+ {g:'Tarama ve aşı',id:'c_fib',t:'Fibroz değerlendirmesi yapıldı / planlandı (FIB-4, APRI, elastografi)',n:'fibroz değerlendirmesi planlandı'},
+ {g:'Tarama ve aşı',id:'c_hcc',t:'HCC sürveyansı: 6 ayda bir USG ± AFP planlandı',n:'HCC sürveyansı için 6 ayda bir USG ± AFP planlandı',w:d=>d.hccSurv},
+ {g:'Tedavi ve SUT',id:'c_rapor',t:'İlaç raporu süresi kontrol edildi; yenilemede HBsAg ve anti-HBs rapora yazıldı',n:'ilaç raporu kontrol edildi',w:d=>d.onTx},
+ {g:'Tedavi ve SUT',id:'c_recete',t:'Reçete düzenlendi',n:'ilaçları reçete edildi',w:d=>d.onTx},
+ {g:'Tedavi ve SUT',id:'c_renal',t:'Böbrek ve kemik güvenliği değerlendirildi (kreatinin/eGFR, fosfat, idrar)',n:'böbrek fonksiyonları değerlendirildi',w:d=>d.onTx&&d.ted!=='PEG'},
+ {g:'Tedavi ve SUT',id:'c_basla',t:'Tedavi kararı hastayla paylaşıldı, rapor işlemleri başlatıldı',n:'antiviral tedavi planlandı, rapor işlemleri başlatıldı',w:d=>!d.onTx},
+ {g:'Tedavi ve SUT',id:'c_profil',t:'İmmünsüpresyon öncesi profilaksi planlandı / ilgili hekimle iletişim kuruldu',n:'immünsüpresif tedavi öncesi antiviral profilaksi planlandı',w:d=>d.imsup!=='yok'},
+];
+let ckKey='';
+function drawCk(d){
+ const box=$('ckl');const key=CK.filter(c=>!c.w||c.w(d)).map(c=>c.id).join();if(key===ckKey)return;ckKey=key;const groups=[...new Set(CK.map(c=>c.g))];
+ const saved={};CK.forEach(c=>{if($(c.id))saved[c.id]=$(c.id).checked});
+ box.innerHTML=groups.map(g=>`<p class="sub">${g}</p><div class="ckl">${CK.filter(c=>c.g===g&&(!c.w||c.w(d))).map(c=>`<label class="ck"><input type="checkbox" id="${c.id}"${saved[c.id]?' checked':''}>${esc(c.t)}</label>`).join('')}</div>`).join('');
+ }
+
+function render(){
+ const d=data();
+ $('dnaLog').textContent=d.dna==null?'':d.dna===0?'HBV DNA saptanmadı.':`= ${fmtDna(d.dna)} IU/mL · log₁₀ ${fmt(Math.log10(d.dna),2)}`;
+ $('calc').innerHTML=[
+  ['FIB-4',d.fib4,2,d.fib4==null?'':d.fib4>3.25?'ileri fibroz olası':d.fib4>1.45?'ara bölge (>1,45)':'düşük'],
+  ['APRI',d.apri,2,d.apri==null?'':d.apri>1.5?'anlamlı fibroz olası':d.apri>0.5?'>0,5':'düşük'],
+  ['PAGE-B',d.pageb,0,d.pageb==null?'':d.pageb>=18?'yüksek HCC riski':d.pageb>=10?'orta risk':'düşük risk'],
+  ['Kılavuz ALT ÜSD',d.uln,0,d.altHigh==null?'':d.altHigh?'ALT yüksek':'ALT normal']]
+  .map(([k,v,p,t])=>`<span class="chip">${k}: <b>${fmt(v,p)}</b>${t?' · '+t:''}</span>`).join('');
+ const ckState={};CK.forEach(c=>{if($(c.id))ckState[c.id]=$(c.id).checked});
+ drawCk(d);
+ const ph=phase(d);$('faz').textContent=ph.p;$('fazAlt').textContent=ph.alt;
+ const dec=decide(d,ph.p);const s=sut(d);const miss=missing(d);
+ const mOn=miss.filter(x=>!missOff.has(x.k));
+ if($('c_eksik')&&!touched.has('c_eksik'))$('c_eksik').checked=mOn.length>0;
+ /* Karar kutusu */
+ let h='';
+ if(d.onTx){const r=onTx(d);h=`<h3>Tedavi altında değerlendirme</h3><ul class="r">${r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;$('decBox').className='box dec v-treat'}
+ else{const L={treat:['TEDAVİ ENDİKASYONU VAR','v-treat'],consider:['TEDAVİ DÜŞÜNÜLEBİLİR','v-consider'],monitor:['İZLEM','v-monitor'],unknown:['VERİ EKSİK','v-unknown']}[dec.level];
+  $('decBox').className='box dec '+L[1];
+  h=`<h3>Kılavuz kararı · EASL 2025 / WHO 2024</h3><span class="tag">${L[0]}</span>`+
+  (dec.T.length?`<ul class="r">${dec.T.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
+  (dec.C.length?`<p class="sub">Düşünülebilir</p><ul class="r">${dec.C.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
+  (dec.N.length?`<p class="sub">Notlar</p><ul class="r">${dec.N.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'');
+  if(dec.level==='treat'||dec.level==='consider')h+=`<p class="sub">İlaç seçimi</p><ul class="r">${drug(d,s).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;}
+ $('decBox').innerHTML=h;
+ /* SUT */
+ if(d.onTx||d.hbsag==='neg'&&d.imsup==='yok'){
+  $('sutBox').className='box dec';$('sutBox').innerHTML=`<h3>SUT 4.2.13.1</h3><ul class="r"><li>Rapor: gastroenteroloji veya enfeksiyon hastalıkları uzmanı; ilk rapor en fazla 6 ay, sonrakiler 1 yıl.</li><li>Her yenilemede HBsAg ve anti-HBs durumu yazılır (HBsAg: ${d.hbsag==='pos'?'pozitif':d.hbsag==='neg'?'negatif':'—'}, anti-HBs: ${d.antihbs==='pos'?'pozitif':d.antihbs==='neg'?'negatif':'—'}).</li>${d.ted==='TAF'?`<li>TAF geri ödeme koşulu: ${s.taf?'sağlanıyor':'<b>işaretli kemik/böbrek kriteri yok</b> – raporda gerekçe kontrol edin'}.</li>`:''}<li>Geçiş: 1. yıl sonunda DNA (+), yeniden pozitifleşme / 10 kat artış, yan etki veya gebelikte; gerekçe rapora.</li></ul>`}
+ else{$('sutBox').className='box dec '+(s.uygun?'v-treat':'v-consider');
+  $('sutBox').innerHTML=`<h3>SUT 4.2.13.1 · başlama uygunluğu</h3><span class="tag">${s.uygun?'SUT KRİTERİ KARŞILANIYOR':'SUT KRİTERİ KARŞILANMIYOR'}</span>${s.uygun?`<p style="margin:0">Yol: ${esc(s.yol)}${s.yol.includes('40 yaş')?' (yalnızca oral antiviral)':''}</p>`:''}<ul class="r">${s.it.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>${!s.uygun&&dec&&dec.level!=='monitor'?'<p class="hint">Kılavuz endikasyonu var ama SUT karşılanmıyorsa: ALT\'yi ≥3 ay arayla tekrarlayın + FIB-4/APRI, ya da biyopsi değerlendirin.</p>':''}${s.yol==='biyopsi muafiyeti'?'<p class="hint">Muafiyet yolunda gerekçe (ör. gebelik, trombosit &lt;80.000, PT &gt;3 sn) raporda açıkça yazılmalı; ALT/FIB-4 kriteri de sağlanıyorsa onu da ekleyin.</p>':''}<p class="hint">Rapora: HBV DNA değeri/tarihi, ALT değerleri ve tarihleri, FIB-4/APRI veya biyopsi sonucu, varsa biyopsi muafiyet gerekçesi ya da siroz kanıtı.</p>`}
+ /* Plan */
+ const pl=plan(d,ph.p,dec);
+ $('planBox').innerHTML=`<h3>İzlem planı</h3><label>Kontrol<select id="kontrol"><option value="">Öneri: ${esc(pl.iv)}</option>${['2 hafta','1 ay','3 ay','6 ay','12 ay'].map(x=>`<option${val('kontrol')===x?' selected':''}>${x}</option>`).join('')}</select></label>${pl.why?`<p class="hint">${esc(pl.why)}</p>`:''}<ul class="r">${pl.ft.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="sub">Eksik / zamanı gelen tetkikler <span class="hint">(dokunarak çıkarın)</span></p><div class="miss">${miss.length?miss.map(x=>`<button type="button" data-k="${x.k}" class="${missOff.has(x.k)?'off':''}" aria-pressed="${!missOff.has(x.k)}">${esc(x.t)}</button>`).join(''):'<span class="hint">Eksik tetkik yok.</span>'}</div>`;
+ if(!noteDirty)$('note').value=makeNote(d,ph,dec,s,pl,mOn);
+}
+
+function labLine(d){
+ const p=[];const s=v=>v==='pos'?'(+)':v==='neg'?'(−)':null;
+ if(d.hbsag)p.push(`HBsAg ${s(d.hbsag)}`);if(d.hbeag)p.push(`HBeAg ${s(d.hbeag)}`);if(d.antihbe)p.push(`anti-HBe ${s(d.antihbe)}`);
+ if(d.antihbs)p.push(`anti-HBs ${s(d.antihbs)}`);
+ if(d.dna!=null)p.push(`HBV DNA ${d.dna===0?'saptanmadı':fmtDna(d.dna)+' IU/mL'}`);
+ if(d.qhbsag!=null)p.push(`qHBsAg ${fmt(d.qhbsag)} IU/mL`);
+ if(d.alt!=null)p.push(`ALT ${fmt(d.alt)}${d.altOnce!=null?` (önceki ${fmt(d.altOnce)})`:''} U/L`);
+ if(d.ast!=null)p.push(`AST ${fmt(d.ast)} U/L`);if(d.plt!=null)p.push(`trombosit ${fmt(d.plt)} bin`);
+ if(d.alb!=null)p.push(`albümin ${fmt(d.alb,1)}`);if(d.bil!=null)p.push(`bilirubin ${fmt(d.bil,1)}`);if(d.inr!=null)p.push(`INR ${fmt(d.inr,2)}`);
+ if(d.kre!=null)p.push(`kreatinin ${fmt(d.kre,2)}`);if(d.egfr!=null)p.push(`eGFR ${fmt(d.egfr)}`);if(d.fos!=null)p.push(`fosfat ${fmt(d.fos,1)}`);if(d.afp!=null)p.push(`AFP ${fmt(d.afp,1)}`);
+ const sc=[];if(d.fib4!=null)sc.push(`FIB-4 ${fmt(d.fib4,2)}`);if(d.apri!=null)sc.push(`APRI ${fmt(d.apri,2)}`);if(d.lsm!=null)sc.push(`LSM ${fmt(d.lsm,1)} kPa`);if(d.hai!=null||d.fib!=null)sc.push(`biyopsi HAI ${fmt(d.hai)}, fibroz ${fmt(d.fib)}`);if(d.pageb!=null)sc.push(`PAGE-B ${d.pageb}`);
+ const co=[['anti-HDV',d.hdv],['anti-HCV',d.hcv],['anti-HIV',d.hiv],['anti-HAV IgG',d.hav]].filter(x=>x[1]).map(x=>`${x[0]} ${s(x[1])}`);
+ return{lab:p.join(', '),sc:sc.join(', '),co:co.join(', ')}}
+
+function makeNote(d,ph,dec,s,pl,mOn){
+ const fz=(d.onTx&&!val('fazElle'))||/belirlenemedi|^HBsAg negatif/.test(ph.p)?'':ph.p.replace(' – ',' ').replace(/\(eski: ([^)]+)\)/,'– $1 dönem');
+ const tani=d.tanı!=null?`${d.tanı<1?'yaklaşık '+fmt(d.tanı*12)+' aydır':'yaklaşık '+fmt(d.tanı)+' yıldır'} tanılı`:'';
+ const viz={kontrol:'düzenli takiplere geliyor',ilk:'ilk kez başvurdu',aksamis:'takipleri aksamış, uzun aradan sonra başvurdu'}[d.vizit];
+ const ted=d.onTx?`${DRUG[d.ted]} tedavisi altında${d.tedSure!=null?' ('+fmt(d.tedSure)+' aydır)':''}${d.uyum==='sorunlu'?', ilaç uyumu sorunlu':', ilaç uyumu iyi'}`:'ilaçsız takipte';
+ const ek=[];if(d.siroz)ek.push('siroz');if(d.dekomp)ek.push('dekompanse');if(d.hcc)ek.push('HCC öyküsü');if(d.aile)ek.push('ailede HCC/siroz öyküsü');if(d.metab)ek.push('MASLD/metabolik risk');if(d.gebe==='gebe')ek.push(`gebe${d.gh?' ('+d.gh+'. hafta)':''}`);if(d.imsup!=='yok')ek.push('immünsüpresif tedavi planı');
+ const L=labLine(d);
+ let deg='';
+ if(d.onTx){const r=onTx(d);deg=(r[0]||'').replace(/\.\s*$/,'')}
+ else if(dec){const sy=s.uygun?`SUT 4.2.13.1 kriteri karşılanıyor (${s.yol})`:'SUT 4.2.13.1 başlama kriterleri henüz karşılanmıyor';
+  deg={treat:`antiviral tedavi endikasyonu mevcut; ${sy}`,
+   consider:s.uygun?`kılavuza göre koşullu tedavi seçeneği mevcut, ${sy}; tedavi seçeneği hastayla değerlendirildi`:`kılavuza göre koşullu tedavi seçeneği mevcut ancak ${sy}, ilaçsız izleme devam`,
+   monitor:'şu an antiviral tedavi endikasyonu yok, ilaçsız izleme devam',unknown:'tedavi kararı için tetkik sonuçları bekleniyor'}[dec.level];}
+ const acts=[];
+ CK.forEach(c=>{if(!$(c.id)?.checked)return;if(c.n==='__eksik'){if(mOn.length)acts.push(`eksik tetkikler (${mOn.map(x=>x.t).join('; ')}) istendi`);else acts.push('eksik tetkikler istendi')}else acts.push(c.n)});
+ const serb=val('serbest').trim();if(serb)acts.push(serb);
+ const kont=`${pl.iv} sonra kontrol`;
+ if(fmtMode==='kisa'){
+  const parts=[`Kronik Hepatit B tanılı hasta${fz?' ('+fz+')':''}`,tani,viz,ted].filter(Boolean);
+  if(ek.length)parts.push(ek.join(', '));
+  let t=parts.join(', ')+'.';
+  if(L.lab)t+=` Son tetkikler${d.labTarih?' ('+trDate(d.labTarih)+')':''}: ${L.lab}${L.sc?'; '+L.sc:''}${L.co?'; '+L.co:''}.`;
+  if(deg)t+=` ${deg.charAt(0).toUpperCase()+deg.slice(1)}.`;
+  t+=' '+[...acts,kont].join(', ').replace(/^./,c=>c.toUpperCase())+'.';
+  return t}
+ const out=[];
+ out.push(`TANI: Kronik hepatit B – ${ph.p}`);
+ out.push(`ÖYKÜ: ${[tani,viz,ted].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())}.${ek.length?' Eşlik eden: '+ek.join(', ')+'.':''}`);
+ if(L.lab)out.push(`LABORATUVAR${d.labTarih?' ('+trDate(d.labTarih)+')':''}: ${L.lab}.`);
+ if(L.sc)out.push(`FİBROZ / RİSK: ${L.sc}.`);
+ if(L.co)out.push(`KOENFEKSİYON / BAĞIŞIKLIK: ${L.co}.`);
+ if(deg)out.push(`DEĞERLENDİRME: ${deg.charAt(0).toUpperCase()+deg.slice(1)}.`);
+ out.push('PLAN:');acts.forEach(a=>out.push('- '+a.charAt(0).toUpperCase()+a.slice(1)));
+ if(d.hccSurv)out.push('- HCC sürveyansı: 6 ayda bir USG ± AFP');
+ out.push(`- ${kont.charAt(0).toUpperCase()+kont.slice(1)}`);
+ return out.join('\n')}
+
+/* Örnek ve temizle */
+const SAMPLE={yas:'34',cins:'K',tanıYil:'10',vizit:'kontrol',tedavi:'yok',hbsag:'pos',hbeag:'pos',antihbe:'neg',antihbc:'pos',dna:'1,2e8',alt:'28',altOnce:'31',alt3ay:true,ast:'26',plt:'245',alb:'4,5',bil:'0,6',inr:'1,0',kre:'0,7',egfr:'110',hdv:'neg',hcv:'neg',hiv:'',hav:'',lsm:'5,1',usg:'normal',c_bilgi:true,c_aile:true};
+function clear(){document.querySelectorAll('#f input,#f select,#fazElle').forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});$('altUsd').value='40';$('astUsd').value='40';missOff.clear();touched.clear();noteDirty=false;const k=$('kontrol');if(k)k.value=''}
+function fill(o){clear();for(const[k,v]of Object.entries(o)){const e=$(k);if(!e)continue;if(e.type==='checkbox')e.checked=v;else e.value=v}
+ const t=new Date();t.setDate(t.getDate()-7);$('labTarih').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+$('bNew').addEventListener('click',()=>{clear();$('sampleLine').hidden=true;render();$('yas').focus()});
+$('bSample').addEventListener('click',()=>{fill(SAMPLE);render();CK.forEach(c=>{if(SAMPLE[c.id]&&$(c.id))$(c.id).checked=true});render()});
+document.addEventListener('input',e=>{if(e.target.id==='note'){noteDirty=true;return}render()});
+document.addEventListener('change',e=>{if(e.target.id==='note')return;if(e.target.closest('#ckl'))touched.add(e.target.id);render()});
+document.addEventListener('click',e=>{const b=e.target.closest('.miss button');if(!b)return;const k=b.dataset.k;missOff.has(k)?missOff.delete(k):missOff.add(k);render()});
+$('bRegen').addEventListener('click',()=>{noteDirty=false;render()});
+for(const[id,m]of[['fmtKisa','kisa'],['fmtUzun','uzun']])$(id).addEventListener('click',()=>{fmtMode=m;$('fmtKisa').setAttribute('aria-pressed',m==='kisa');$('fmtUzun').setAttribute('aria-pressed',m==='uzun');noteDirty=false;render()});
+$('bCopy').addEventListener('click',async()=>{const t=$('note');try{await navigator.clipboard.writeText(t.value);$('copyMsg').textContent='Kopyalandı.'}catch{t.select();$('copyMsg').textContent='Metin seçildi; Ctrl+C ile kopyalayın.'}setTimeout(()=>$('copyMsg').textContent='',3000)});
+fill(SAMPLE);render();CK.forEach(c=>{if(SAMPLE[c.id]&&$(c.id))$(c.id).checked=true});render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
