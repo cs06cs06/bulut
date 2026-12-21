@@ -135,8 +135,8 @@
   status: üretiliyor
   added: 2026-10-12
   episode: 2026-12-18-25-things-every-boomer-kid-remembers-from-school-in-the
-  failures: 1
-  error: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci97U2jhMFtjjckC7PThS"}
+  failures: 2
+  error: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011CiEw9ekiRmYdHLwYNmTJ6"}
 - id: 25-things-from-the-1950s-every-family-had-at-home
   title: 15 Things From the 1950s Every Family Had at Home
   query: things from the 1950s
